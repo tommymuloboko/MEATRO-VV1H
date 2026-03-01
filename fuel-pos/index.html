@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel POS System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-gas-pump"></i>
+                <h2>NexusFuel</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+                <a href="#" class="nav-item" id="nav-transactions"><i class="fa-solid fa-receipt"></i> Transactions</a>
+                <div class="nav-dropdown-container">
+                    <a href="#" class="nav-item nav-dropdown-toggle">
+                        <i class="fa-solid fa-chart-line"></i> Reports
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" class="nav-dropdown-item" id="nav-report-fuel">Fuel Summary</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-tax">Tax Report</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-pump">Pump Analysis</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-nozzle">Pump/Nozzle Sales</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-price-history">Price History</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-promo">Discount/Promo</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-periodic-sales">Periodic Sales</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-sales-record">Sales Record</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-report-end-shift">End of Shift</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown-container">
+                    <a href="#" class="nav-item nav-dropdown-toggle">
+                        <i class="fa-solid fa-box-open"></i> Inventory
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" class="nav-dropdown-item" id="nav-inv-reconciliation">Tank Reconciliation</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-inv-fuel-levels">Fuel Levels</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-inv-store-items">Store Items</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-inv-deliveries">Deliveries</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown-container">
+                    <a href="#" class="nav-item nav-dropdown-toggle">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Shift Mgmt
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" class="nav-dropdown-item" id="nav-shift-x-read">X Read Report</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-shift-z-read">Z Read Report</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-shift-financials">Shift Financials</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown-container">
+                    <a href="#" class="nav-item nav-dropdown-toggle">
+                        <i class="fa-solid fa-shield-halved"></i> Compliance & AI
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" class="nav-dropdown-item" id="nav-comp-staff">Staff Compliance</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-comp-safety">Safety Incidents</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-comp-cctv">AI CCTV Analysis</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-comp-flow">Vehicle Flow</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown-container">
+                    <a href="#" class="nav-item nav-dropdown-toggle">
+                        <i class="fa-solid fa-truck-fast"></i> Fleet & Customers
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-customer">Customer Registration</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-vehicle">Vehicle Registration</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-driver">Driver Registration</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-manager">Station Manager Orders</a>
+                    </div>
+                </div>
+                <a href="#" class="nav-item" id="nav-attendants"><i class="fa-solid fa-users"></i> Attendants</a>
+                <a href="#" class="nav-item" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">JS</div>
+                <div class="user-info">
+                    <span class="user-name">John Smith</span>
+                    <span class="user-role">Manager</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard-view">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Pump Dashboard</h1>
+                    <span class="date-time" id="current-time">Mon, Oct 24 • 10:45 AM</span>
+                </div>
+                <div class="header-right">
+                    <div class="stat-badge overview">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span>Active: 3/6</span>
+                    </div>
+                    <div class="stat-badge warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Pump 4 Offline</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pump Grid -->
+            <div class="pump-grid" id="pump-grid">
+                <!-- Pump Cards injected by JS -->
+            </div>
+        </main>
+
+        <!-- POS Checkout Panel -->
+        <aside class="pos-panel" id="dashboard-pos">
+            <div class="pos-header">
+                <h2>Terminal <span class="term-id">T-01</span></h2>
+            </div>
+            <div class="pos-cart" id="pos-cart">
+                <div class="empty-cart-msg">Select a completed transaction.</div>
+            </div>
+            <div class="pos-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="pos-subtotal">$0.00</span>
+                </div>
+                <div class="summary-row text-muted">
+                    <span>Tax (<span id="pos-tax-label">8</span>%)</span>
+                    <span id="pos-tax">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="pos-total">$0.00</span>
+                </div>
+            </div>
+            <div class="pos-numpad">
+                <button class="num-btn">1</button>
+                <button class="num-btn">2</button>
+                <button class="num-btn">3</button>
+                <button class="num-btn num-action">QTY</button>
+                <button class="num-btn">4</button>
+                <button class="num-btn">5</button>
+                <button class="num-btn">6</button>
+                <button class="num-btn num-action">DISC</button>
+                <button class="num-btn">7</button>
+                <button class="num-btn">8</button>
+                <button class="num-btn">9</button>
+                <button class="num-btn num-action">VOID</button>
+                <button class="num-btn">0</button>
+                <button class="num-btn">00</button>
+                <button class="num-btn">.</button>
+                <button class="num-btn num-action clear">C</button>
+            </div>
+            <div class="pos-actions">
+                <button class="action-btn cash-btn"><i class="fa-solid fa-money-bill"></i> Cash</button>
+                <button class="action-btn card-btn"><i class="fa-solid fa-credit-card"></i> Card</button>
+                <button class="action-btn rfid-btn" style="grid-column: 1 / -1;"><i class="fa-solid fa-id-badge"></i>
+                    Attendant RFID</button>
+                <button class="action-btn otp-btn" id="fleet-otp-auth-btn"
+                    style="grid-column: 1 / -1; background-color: var(--status-warning); color: #000;"><i
+                        class="fa-solid fa-key"></i>
+                    Fleet OTP Auth</button>
+            </div>
+        </aside>
+
+        <!-- Transactions View -->
+        <main class="main-content" id="transactions-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Transaction History</h1>
+                    <span class="date-time">All synced records</span>
+                </div>
+            </header>
+            <div class="data-table-container">
+                <table>
+                    <thead>
+                        <tr style="color: var(--text-muted); border-bottom: 1px solid var(--panel-border);">
+                            <th style="padding: 12px 8px;">ID</th>
+                            <th style="padding: 12px 8px;">Time</th>
+                            <th style="padding: 12px 8px;">Pump</th>
+                            <th style="padding: 12px 8px;">Fuel</th>
+                            <th style="padding: 12px 8px;">Volume</th>
+                            <th style="padding: 12px 8px;">Total</th>
+                            <th style="padding: 12px 8px;">Method</th>
+                            <th style="padding: 12px 8px;">Tax Rate</th>
+                            <th style="padding: 12px 8px;">Attendant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trx-table-body">
+                        <!-- Loaded from backend -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Attendants View -->
+        <main class="main-content" id="attendants-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Attendant Management</h1>
+                    <span class="date-time">View and add staff</span>
+                </div>
+                <button id="add-attendant-btn" class="qb-button"><i class="fa-solid fa-plus"></i> Add Attendant</button>
+            </header>
+
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <!-- Attendants List -->
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table>
+                        <thead>
+                            <tr style="color: var(--text-muted); border-bottom: 1px solid var(--panel-border);">
+                                <th style="padding: 12px 8px;">ID</th>
+                                <th style="padding: 12px 8px;">Name</th>
+                                <th style="padding: 12px 8px;">Role</th>
+                                <th style="padding: 12px 8px;">RFID Badge</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendants-table-body">
+                            <!-- Loaded from backend -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Add Attendant Form (Hidden by default, shown when Add button clicked) -->
+                <div class="glass-panel" id="add-attendant-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    <h3>New Attendant</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Full Name</label>
+                        <input type="text" id="new-attendant-name" placeholder="E.g. Sarah Connor">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>RFID Number</label>
+                        <input type="text" id="new-attendant-rfid" placeholder="Scan or type RFID...">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-attendant-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-attendant-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Reports View (New) -->
+        <main class="main-content" id="reports-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Fuel Summary Report</h1>
+                    <span class="date-time">Aggregated sales by grade</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fuel Grade</th>
+                            <th>Total Volume (Gal)</th>
+                            <th>Total Sales ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fuel-summary-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Tax Report View -->
+        <main class="main-content" id="tax-report-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Tax Summary Report</h1>
+                    <span class="date-time">Calculated taxes (Dynamic Config Rate)</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Amount ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tax-summary-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Pump Analysis Report View -->
+        <main class="main-content" id="pump-analysis-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Pump Analysis</h1>
+                    <span class="date-time">Totalizer flow bounds</span>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <label style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Filter Period:</label>
+                    <select id="pump-filter-select"
+                        style="padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 6px; font-size: 14px; outline: none; background: #fff;">
+                        <option value="daily">Today (Shift)</option>
+                        <option value="weekly">This Week</option>
+                        <option value="monthly">This Month</option>
+                    </select>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pump ID</th>
+                            <th>Start Totalizer</th>
+                            <th>End Totalizer</th>
+                            <th>Calculated Dispense (Gal)</th>
+                            <th>System Recorded Sale ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pump-analysis-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Pump/Nozzle Sales Report View -->
+        <main class="main-content" id="pump-nozzle-sales-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Pump & Nozzle Sales</h1>
+                    <span class="date-time">Detailed transactions by hardware endpoint</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pump ID</th>
+                            <th>Nozzle</th>
+                            <th>Fuel Grade</th>
+                            <th>Transaction Count</th>
+                            <th>Total Volume (Gal)</th>
+                            <th>Total Sales ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pump-nozzle-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Fuel Price Change History View -->
+        <main class="main-content" id="price-history-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Price History Log</h1>
+                    <span class="date-time">Audit trail of fuel pricing changes</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Fuel Grade</th>
+                            <th>Old Price ($)</th>
+                            <th>New Price ($)</th>
+                            <th>Changed By</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-history-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Fuel Discount/Promo Report View -->
+        <main class="main-content" id="promo-report-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Discount & Promo Usage</h1>
+                    <span class="date-time">Analysis of loyalty programs and promotions</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Promo Code / Loyalty Program</th>
+                            <th>Uses Today</th>
+                            <th>Total Uses</th>
+                            <th>Total Revenue ($)</th>
+                            <th>Total Discount Given ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="promo-report-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Periodic Sales Report View -->
+        <main class="main-content" id="periodic-sales-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Periodic Sales Report</h1>
+                    <span class="date-time">Hourly / Daily / Weekly / Monthly Fuel Sales</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time Period</th>
+                            <th>Total Volume (Gal)</th>
+                            <th>Transaction Count</th>
+                            <th>Total Sales ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="periodic-sales-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Sales Record View -->
+        <main class="main-content" id="sales-record-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Sales Record</h1>
+                    <span class="date-time">Daily aggregated sales logs (Fuel + Store)</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Fuel Sales ($)</th>
+                            <th>Store Sales ($)</th>
+                            <th>Taxes Collected ($)</th>
+                            <th>Total Revenue ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-record-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- End of Shift View -->
+        <main class="main-content" id="end-shift-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">End of Shift</h1>
+                    <span class="date-time">Attendant shift reconciliations and variance warnings</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Shift ID</th>
+                            <th>Date</th>
+                            <th>Attendant</th>
+                            <th>Exp. Cash ($)</th>
+                            <th>Act. Cash ($)</th>
+                            <th>Variance ($)</th>
+                            <th>System Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="end-shift-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Store Items View -->
+        <main class="main-content" id="store-items-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Store Items Inventory</h1>
+                    <span class="date-time">Non-fuel retail products (Auto, Snacks, Drinks)</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Unit Price ($)</th>
+                            <th>Current Stock Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="store-items-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Deliveries View -->
+        <main class="main-content" id="deliveries-view" style="display: none;">
+            <header class="top-header" style="justify-content: space-between;">
+                <div class="header-left">
+                    <h1 class="page-title">Fuel Deliveries</h1>
+                    <span class="date-time">Log of inbound fuel stock drops</span>
+                </div>
+            </header>
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Delivery ID</th>
+                            <th>Date</th>
+                            <th>Supplier</th>
+                            <th>Fuel Type</th>
+                            <th>Volume (Gal)</th>
+                            <th>BOL#</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deliveries-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Inventory Reconciliation View -->
+        <main class="main-content" id="reconciliation-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Tank Reconciliation</h1>
+                    <span class="date-time">Physical dip variance against pump electronics</span>
+                </div>
+                <button id="refresh-recon-btn" class="qb-button secondary"><i class="fa-solid fa-arrows-rotate"></i>
+                    Refresh</button>
+            </header>
+
+            <div class="data-table-container" style="margin-top: 16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tank Grade</th>
+                            <th>Max Capacity (Gal)</th>
+                            <th>Starting Physical (Gal)</th>
+                            <th>Today Pump Output (Gal)</th>
+                            <th>Expected Physical (Gal)</th>
+                            <th>Actual Drop Variance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reconciliation-body">
+                        <!-- Loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Fuel Levels View -->
+        <main class="main-content" id="fuel-levels-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Live Fuel Levels</h1>
+                    <span class="date-time">Real-time ATG (Automatic Tank Gauge) data</span>
+                </div>
+            </header>
+
+            <div class="tanks-container"
+                style="flex-grow: 1; display: flex; gap: 32px; align-items: stretch; justify-content: center; padding-top: 20px;">
+                <!-- Diesel Tank -->
+                <div class="tank-card glass-panel" id="tank-diesel">
+                    <div class="tank-visual">
+                        <div class="tank-glass">
+                            <div class="tank-water" id="diesel-water-fill" style="height: 5%;"></div>
+                            <div class="tank-fuel diesel-fill" id="diesel-fuel-fill" style="height: 65%;"></div>
+                        </div>
+                        <div class="tank-label">Diesel</div>
+                    </div>
+                    <div class="tank-stats">
+                        <div class="stat-row"><span class="label">Volume</span><span class="value"
+                                id="diesel-volume">8,500 Gal</span></div>
+                        <div class="stat-row"><span class="label">Ullage</span><span class="value"
+                                id="diesel-ullage">35%</span></div>
+                        <div class="stat-row"><span class="label">Fuel Height</span><span class="value"
+                                id="diesel-height">65.2 in</span></div>
+                        <div class="stat-row"><span class="label">Water Height</span><span class="value"
+                                id="diesel-water-height">1.5 in</span></div>
+                        <div class="stat-row"><span class="label">Temp</span><span class="value" id="diesel-temp">70.2
+                                °F</span></div>
+                        <div class="stat-row"><span class="label">Density</span><span class="value"
+                                id="diesel-density">830 kg/m³</span></div>
+                    </div>
+                </div>
+
+                <!-- Unleaded Tank -->
+                <div class="tank-card glass-panel" id="tank-unleaded">
+                    <div class="tank-visual">
+                        <div class="tank-glass">
+                            <div class="tank-water" id="unleaded-water-fill" style="height: 2%;"></div>
+                            <div class="tank-fuel unleaded-fill" id="unleaded-fuel-fill" style="height: 82%;"></div>
+                        </div>
+                        <div class="tank-label">Unleaded</div>
+                    </div>
+                    <div class="tank-stats">
+                        <div class="stat-row"><span class="label">Volume</span><span class="value"
+                                id="unleaded-volume">10,200 Gal</span></div>
+                        <div class="stat-row"><span class="label">Ullage</span><span class="value"
+                                id="unleaded-ullage">18%</span></div>
+                        <div class="stat-row"><span class="label">Fuel Height</span><span class="value"
+                                id="unleaded-height">81.0 in</span></div>
+                        <div class="stat-row"><span class="label">Water Height</span><span class="value"
+                                id="unleaded-water-height">0.5 in</span></div>
+                        <div class="stat-row"><span class="label">Temp</span><span class="value" id="unleaded-temp">68.5
+                                °F</span></div>
+                        <div class="stat-row"><span class="label">Density</span><span class="value"
+                                id="unleaded-density">740 kg/m³</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- X Read Report View -->
+        <main class="main-content" id="x-read-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">X Read Report</h1>
+                    <span class="date-time">Active Shift Interim Snapshot</span>
+                </div>
+                <div class="header-right">
+                    <button class="qb-button" onclick="printReport('x-read')"><i class="fa-solid fa-print"></i> Print X
+                        Read</button>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Summary Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value" id="x-total-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total VAT</div>
+                        <div class="stat-value" id="x-total-vat" style="color: var(--status-warning)">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Fuel Revenue</div>
+                        <div class="stat-value" id="x-fuel-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Additions (Oils/LPG/Shop)</div>
+                        <div class="stat-value" id="x-additions-revenue">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+                    <!-- Left Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Fuel Sold by Grade</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Grade</th>
+                                        <th>Volume</th>
+                                        <th>Sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="x-fuel-grades-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Additions Sales</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Qty</th>
+                                        <th>Sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="x-additions-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Tank Remains</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Tank</th>
+                                        <th>Remaining Vol</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="x-tank-remains-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Sales by Payment Type</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Count</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="x-payment-types-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Attendant Transactions</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Attendant</th>
+                                        <th>Txns</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="x-attendants-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Z Read Report View -->
+        <main class="main-content" id="z-read-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Z Read Report</h1>
+                    <span class="date-time" id="z-read-timestamp">End of Shift Final Closeout</span>
+                </div>
+                <div class="header-right">
+                    <button class="qb-button" onclick="printReport('z-read')"
+                        style="background-color: var(--accent-primary);"><i class="fa-solid fa-receipt"></i> Print Z
+                        Read</button>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Summary Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value" id="z-total-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total VAT</div>
+                        <div class="stat-value" id="z-total-vat" style="color: var(--status-warning)">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Fuel Revenue</div>
+                        <div class="stat-value" id="z-fuel-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Additions (Oils/LPG/Shop)</div>
+                        <div class="stat-value" id="z-additions-revenue">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+                    <!-- Left Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Fuel Sold by Grade</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Grade</th>
+                                        <th>Volume</th>
+                                        <th>Sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="z-fuel-grades-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Additions Sales</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Qty</th>
+                                        <th>Sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="z-additions-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Tank Remains</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Tank</th>
+                                        <th>Remaining Vol</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="z-tank-remains-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Sales by Payment Type</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Count</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="z-payment-types-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Attendant Transactions</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Attendant</th>
+                                        <th>Txns</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="z-attendants-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Shift Financials View -->
+        <main class="main-content" id="shift-financials-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Shift Financials</h1>
+                    <span class="date-time" id="financials-timestamp">Comprehensive Cash Reconciliation</span>
+                </div>
+                <div class="header-right">
+                    <button class="qb-button" onclick="printReport('shift-financials')"><i
+                            class="fa-solid fa-print"></i> Print Financials</button>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Summary Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Cash Collected</div>
+                        <div class="stat-value" id="fin-cash-collected" style="color: var(--accent-primary)">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Expected Cash</div>
+                        <div class="stat-value" id="fin-expected-cash">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Cash Counted</div>
+                        <div class="stat-value" id="fin-counted-cash">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Difference</div>
+                        <div class="stat-value" id="fin-difference" style="color: var(--status-warning)">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+                    <!-- Left Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Revenue Breakdown</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Source</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fin-revenue-breakdown-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Payouts & Expenses</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fin-payouts-body">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 24px; background: #fff;">
+                            <h3 style="margin-bottom: 16px;">Safe Drops</h3>
+                            <table class="data-table" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fin-safe-drops-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Staff Compliance View -->
+        <main class="main-content" id="comp-staff-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Staff Compliance</h1>
+                    <span class="date-time">Uniforms, Safety Gear, and Health Status</span>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px;">
+                <div class="glass-panel" style="padding: 24px; background: #fff;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Staff Name</th>
+                                <th>Role</th>
+                                <th>Full Uniform</th>
+                                <th>Safety Shoes</th>
+                                <th>Health Cleared</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comp-staff-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Safety Incidents View -->
+        <main class="main-content" id="comp-safety-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Safety Incidents</h1>
+                    <span class="date-time">Fire Alarms, Detectors, and Policy Violations</span>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Summary Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Fire Alarms</div>
+                        <div class="stat-value" id="comp-safety-fire-alarms">Normal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Smoke/Gas Detectors</div>
+                        <div class="stat-value" id="comp-safety-detectors">Active</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 24px; background: #fff;">
+                    <h3 style="margin-bottom: 16px;">Policy Violations (Forecourt)</h3>
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Violation Type</th>
+                                <th>Details</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comp-safety-violations-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI CCTV Analysis View -->
+        <main class="main-content" id="comp-cctv-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">AI CCTV Analysis</h1>
+                    <span class="date-time">Suspicious Activity Detection: Shop & Forecourt</span>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px;">
+                <div class="glass-panel" style="padding: 24px; background: #fff;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Location (Camera)</th>
+                                <th>Activity Detected</th>
+                                <th>Confidence</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comp-cctv-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Vehicle Flow View -->
+        <main class="main-content" id="comp-flow-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Vehicle Flow & Efficiency</h1>
+                    <span class="date-time">AI Routing Optimization Metrics</span>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Summary Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Service Time</div>
+                        <div class="stat-value" id="flow-avg-time">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Efficiency Gain</div>
+                        <div class="stat-value" id="flow-gain" style="color: var(--status-success);">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Current Queue Length</div>
+                        <div class="stat-value" id="flow-queue">--</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 24px; background: #fff;">
+                    <h3 style="margin-bottom: 16px;">AI Routing Suggestions</h3>
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Pump No.</th>
+                                <th>Current Status</th>
+                                <th>AI Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comp-flow-suggestions-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fleet Customer Registration View -->
+        <main class="main-content" id="fleet-customer-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Customer Registration</h1>
+                    <span class="date-time">Manage Fleet Customers and Accounts</span>
+                </div>
+                <button id="add-customer-btn" class="qb-button"><i class="fa-solid fa-plus"></i> New Customer</button>
+            </header>
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Company Name</th>
+                                <th>Contact Person</th>
+                                <th>Account Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-customer-body"></tbody>
+                    </table>
+                </div>
+                <div class="glass-panel" id="add-customer-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    <h3>New Customer</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Company Name</label>
+                        <input type="text" id="new-customer-name" placeholder="E.g. Acme Trucking">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Contact Person</label>
+                        <input type="text" id="new-customer-contact" placeholder="E.g. Jane Doe">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Initial Balance</label>
+                        <input type="number" id="new-customer-balance" placeholder="0.00">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-customer-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-customer-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fleet Vehicle Registration View -->
+        <main class="main-content" id="fleet-vehicle-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Vehicle Registration</h1>
+                    <span class="date-time">Manage Fleet Vehicles</span>
+                </div>
+                <button id="add-vehicle-btn" class="qb-button"><i class="fa-solid fa-plus"></i> New Vehicle</button>
+            </header>
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>License Plate</th>
+                                <th>Make/Model</th>
+                                <th>Linked Customer</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-vehicle-body"></tbody>
+                    </table>
+                </div>
+                <div class="glass-panel" id="add-vehicle-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    <h3>New Vehicle</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>License Plate</label>
+                        <input type="text" id="new-vehicle-plate" placeholder="E.g. XYZ-1234">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Make/Model</label>
+                        <input type="text" id="new-vehicle-model" placeholder="E.g. Ford Transit">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Customer ID</label>
+                        <input type="number" id="new-vehicle-customer" placeholder="Customer ID">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-vehicle-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-vehicle-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fleet Driver Registration View -->
+        <main class="main-content" id="fleet-driver-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Driver Registration</h1>
+                    <span class="date-time">Manage Fleet Drivers</span>
+                </div>
+                <button id="add-driver-btn" class="qb-button"><i class="fa-solid fa-plus"></i> New Driver</button>
+            </header>
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Driver Name</th>
+                                <th>License Number</th>
+                                <th>Linked Customer</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-driver-body"></tbody>
+                    </table>
+                </div>
+                <div class="glass-panel" id="add-driver-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    <h3>New Driver</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Driver Name</label>
+                        <input type="text" id="new-driver-name" placeholder="E.g. Mike Smith">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>License Number</label>
+                        <input type="text" id="new-driver-license" placeholder="E.g. DLR-99321">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Customer ID</label>
+                        <input type="number" id="new-driver-customer" placeholder="Customer ID">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-driver-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-driver-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Station Manager Orders View -->
+        <main class="main-content" id="fleet-manager-orders-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Manager Orders Verification</h1>
+                    <span class="date-time">Review and Approve Fleet Orders (OTP Generation)</span>
+                </div>
+                <button class="qb-button secondary" onclick="fetchManagerOrders()"><i
+                        class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+            </header>
+
+            <div style="margin-top: 16px;">
+                <div class="glass-panel" style="padding: 24px; background: #fff;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Driver</th>
+                                <th>Vehicle</th>
+                                <th>Volume (L)</th>
+                                <th>Total Cost</th>
+                                <th>Status</th>
+                                <th>OTP</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-manager-orders-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings View (New) -->
+        <main class="main-content" id="settings-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Settings</h1>
+                    <span class="date-time">Global system configuration</span>
+                </div>
+            </header>
+
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 24px;">
+                <!-- Tax Configuration -->
+                <div class="glass-panel"
+                    style="padding: 24px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border); max-width: 500px;">
+                    <h3 style="margin-bottom: 8px;">Tax Configuration</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">
+                        Set the global tax percentage calculated during transactions. This will apply to all future
+                        checkouts.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Store Tax Rate (%)</label>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <input type="number" id="setting-tax-rate" step="0.01" min="0" placeholder="E.g. 8 for 8%"
+                                style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border);">
+                            <button id="save-settings-btn" class="qb-button">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
