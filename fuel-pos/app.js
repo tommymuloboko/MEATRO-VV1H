@@ -2385,3 +2385,52 @@ if (verifyOtpBtn) {
 async function fetchDrivers() {
     // To be implemented
 }
+
+// --- Safe Drop Logic ---
+const safeDropBtn = document.getElementById('safe-drop-btn');
+const safeDropModal = document.getElementById('safe-drop-modal');
+const closeSafeDropX = document.getElementById('close-safe-drop-x');
+const cancelSafeDropBtn = document.getElementById('cancel-safe-drop-btn');
+const submitSafeDropBtn = document.getElementById('submit-safe-drop-btn');
+
+function showSafeDropModal() {
+    if (safeDropModal) {
+        safeDropModal.style.display = 'flex';
+        // Clear previous inputs
+        document.getElementById('safe-drop-amount').value = '';
+        document.getElementById('safe-drop-cashier').value = '';
+        document.getElementById('safe-drop-notes').value = '';
+    }
+}
+
+function hideSafeDropModal() {
+    if (safeDropModal) safeDropModal.style.display = 'none';
+}
+
+if (safeDropBtn) safeDropBtn.addEventListener('click', showSafeDropModal);
+if (closeSafeDropX) closeSafeDropX.addEventListener('click', hideSafeDropModal);
+if (cancelSafeDropBtn) cancelSafeDropBtn.addEventListener('click', hideSafeDropModal);
+
+if (submitSafeDropBtn) {
+    submitSafeDropBtn.addEventListener('click', () => {
+        const amount = document.getElementById('safe-drop-amount').value;
+        const cashier = document.getElementById('safe-drop-cashier').value;
+        const notes = document.getElementById('safe-drop-notes').value;
+
+        if (!amount || amount <= 0) {
+            alert('Please enter a valid drop amount.');
+            return;
+        }
+
+        if (!cashier.trim()) {
+            alert('Please enter cashier name or ID.');
+            return;
+        }
+
+        // Normally we would POST this to the backend
+        console.log('Safe Drop Submitted:', { amount, cashier, notes });
+        alert(`Safe drop of $${amount} recorded successfully for cashier ${cashier}!`);
+
+        hideSafeDropModal();
+    });
+}

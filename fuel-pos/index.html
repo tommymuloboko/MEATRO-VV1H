@@ -172,6 +172,7 @@
             <div class="pos-actions">
                 <button class="action-btn cash-btn"><i class="fa-solid fa-money-bill"></i> Cash</button>
                 <button class="action-btn card-btn"><i class="fa-solid fa-credit-card"></i> Card</button>
+                <button class="action-btn safe-drop-btn" id="safe-drop-btn" style="grid-column: 1 / -1; background-color: var(--status-success); color: #fff;"><i class="fa-solid fa-vault"></i> Safe Drop</button>
                 <button class="action-btn rfid-btn" style="grid-column: 1 / -1;"><i class="fa-solid fa-id-badge"></i>
                     Attendant RFID</button>
                 <button class="action-btn otp-btn" id="fleet-otp-auth-btn"
@@ -1513,6 +1514,32 @@
             </div>
         </main>
     </div>
+
+        <!-- Safe Drop Modal -->
+        <div id="safe-drop-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+            <div class="glass-panel" style="background: #fff; padding: 24px; border-radius: var(--border-radius-lg); width: 400px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--panel-border); padding-bottom: 12px; margin-bottom: 8px;">
+                    <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-vault" style="color: var(--status-success);"></i> Cashier Safe Drop</h3>
+                    <button id="close-safe-drop-x" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">&times;</button>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-weight: 500;">Drop Amount ($)</label>
+                    <input type="number" id="safe-drop-amount" placeholder="0.00" step="0.01" style="padding: 12px; border-radius: 6px; border: 1px solid var(--panel-border); font-size: 16px;">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-weight: 500;">Cashier Name / ID</label>
+                    <input type="text" id="safe-drop-cashier" placeholder="e.g. John Doe or 1042" style="padding: 12px; border-radius: 6px; border: 1px solid var(--panel-border); font-size: 14px;">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-weight: 500;">Notes / Reason (Optional)</label>
+                    <input type="text" id="safe-drop-notes" placeholder="Shift change, mid-day drop, etc." style="padding: 12px; border-radius: 6px; border: 1px solid var(--panel-border); font-size: 14px;">
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <button id="submit-safe-drop-btn" class="qb-button" style="flex: 1; background-color: var(--status-success);">Submit Drop</button>
+                    <button id="cancel-safe-drop-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                </div>
+            </div>
+        </div>
 
     <script src="app.js"></script>
 </body>
