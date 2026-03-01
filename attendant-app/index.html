@@ -92,12 +92,15 @@
 
         <div class="page-content center-content">
             <div class="pump-status-card">
-                <h1 id="ctrl-pump-id">Pump #--</h1>
-                <div class="status-badge" id="ctrl-pump-status">Unknown</div>
+                <div class="ctrl-header">
+                    <h1 id="ctrl-pump-id">Pump #--</h1>
+                    <div class="status-badge" id="ctrl-pump-status">Unknown</div>
+                </div>
 
                 <div class="meter-display">
                     <div class="meter-label">Volume Dispensed</div>
-                    <div class="meter-value" id="ctrl-pump-volume">0.00 <small>L</small></div>
+                    <div class="meter-value" id="ctrl-pump-volume">0.00 <small
+                            style="font-size:20px; color:var(--text-muted);">L</small></div>
                 </div>
 
                 <div class="meter-display primary">
@@ -105,21 +108,24 @@
                     <div class="meter-value" id="ctrl-pump-amount">$0.00</div>
                 </div>
 
-                <p id="ctrl-pump-fuel" class="fuel-type-text">Fuel: --</p>
+                <div class="fuel-type-text">
+                    <span>Selected Fuel</span>
+                    <span id="ctrl-pump-fuel" style="font-weight:600; color:var(--text-main);">--</span>
+                </div>
             </div>
 
             <div class="action-grid">
-                <button id="btn-auth-pump" class="btn btn-success btn-block" disabled>
-                    <i class="fa-solid fa-power-off"></i> Authorize Pump
+                <button id="btn-auth-pump" class="btn btn-secondary btn-block" disabled>
+                    Authorize Pump
                 </button>
-                <button id="btn-stop-pump" class="btn btn-danger btn-block" disabled>
-                    <i class="fa-solid fa-stop"></i> Stop & Lock
+                <button id="btn-stop-pump" class="btn btn-danger-outline btn-block" disabled>
+                    Stop Dispensing
                 </button>
                 <button id="btn-pay-cash" class="btn btn-primary btn-block" disabled>
-                    <i class="fa-solid fa-money-bill"></i> Pay Cash
+                    Receive Cash
                 </button>
-                <button id="btn-pay-qr" class="btn btn-warning btn-block" disabled style="color: #000;">
-                    <i class="fa-solid fa-qrcode"></i> Fleet QR Scan
+                <button id="btn-pay-qr" class="btn btn-outline btn-block" disabled>
+                    <i class="fa-solid fa-qrcode"></i> Scan Fleet QR
                 </button>
             </div>
         </div>
@@ -139,10 +145,15 @@
             </p>
 
             <div id="scan-result-card" class="result-card" style="display: none;">
-                <h3><i class="fa-solid fa-check-circle text-success"></i> Customer Found</h3>
-                <p id="scanned-customer-name">--</p>
-                <p id="scanned-customer-balance">Balance: $0.00</p>
-                <button id="btn-apply-scanned" class="btn btn-primary btn-block mt-3">Link to Current Pump</button>
+                <div class="result-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>Customer Verified</h3>
+                </div>
+                <div class="result-details">
+                    <p><span>Name</span> <strong id="scanned-customer-name">--</strong></p>
+                    <p><span>Available Credit</span> <strong id="scanned-customer-balance">$0.00</strong></p>
+                </div>
+                <button id="btn-apply-scanned" class="btn btn-primary btn-block mt-3">Bill Current Pump</button>
             </div>
         </div>
 
@@ -170,8 +181,11 @@
         </header>
         <div class="page-content">
             <div class="total-shift-card">
-                <p>Shift Total Collected</p>
-                <h2 id="shift-total-amount">$0.00</h2>
+                <div>
+                    <p>Shift Total Collected</p>
+                    <h2 id="shift-total-amount">$0.00</h2>
+                </div>
+                <i class="fa-solid fa-sack-dollar" style="font-size:32px; color:var(--primary); opacity:0.8;"></i>
             </div>
 
             <h3 class="section-title mt-3">Recent Transactions</h3>
