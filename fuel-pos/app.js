@@ -1725,10 +1725,7 @@ function updatePOSPanel() {
 // Payment Handlers
 document.querySelector('.cash-btn').onclick = () => processPayment('Cash');
 document.querySelector('.card-btn').onclick = () => processPayment('Card');
-const rfidBtn = document.querySelector('.rfid-btn');
-if (rfidBtn) {
-    rfidBtn.onclick = () => processPayment('RFID');
-}
+
 
 function processPayment(method) {
     if (!selectedPumpId) return;
@@ -1746,32 +1743,7 @@ function processPayment(method) {
     const appliedTaxAmount = pump.amount * currentGlobalTaxRate;
     const total = pump.amount + appliedTaxAmount;
 
-    // Optional: RFID validation via backend API
-    if (method === 'RFID') {
-        const rfidInput = prompt("Please scan Attendant RFID (or enter manually for testing, e.g., '000111222'):");
-        if (!rfidInput) return; // Cancelled
-
-        // Check backend for this RFID
-        fetch('http://localhost:3000/api/users')
-            .then(res => res.json())
-            .then(users => {
-                const attendant = users.find(u => u.rfid === rfidInput && u.role === 'Attendant');
-
-                if (!attendant) {
-                    alert('Access Denied: Invalid RFID or User is not an Attendant.');
-                    return;
-                }
-
-                alert(`Attendant Authenticated: ${attendant.name}`);
-                submitTransaction(pump, pumpIndex, total, method, attendant.name);
-            })
-            .catch(err => {
-                console.error("Failed to query users from API:", err);
-                alert('Warning: Users API offline. Falling back to local RFID validation failed.');
-            });
-    } else {
-        submitTransaction(pump, pumpIndex, total, method, 'Unknown');
-    }
+    submitTransaction(pump, pumpIndex, total, method, 'Unknown');
 }
 
 function submitTransaction(pump, pumpIndex, total, method, attendantName) {
