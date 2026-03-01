@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Basic PWA Settings -->
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>FuelPax - Attendant Terminal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- View: Login -->
+    <div id="view-login" class="view active">
+        <div class="login-container">
+            <div class="logo-area">
+                <i class="fa-solid fa-gas-pump logo-icon"></i>
+                <h1>FuelPax</h1>
+                <p>Attendant Terminal</p>
+            </div>
+            <div class="form-group">
+                <label>RFID / Attendant ID</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-id-badge"></i>
+                    <input type="text" id="login-id" placeholder="Scan or Enter ID">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>PIN Code</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-pin" placeholder="Enter PIN">
+                </div>
+            </div>
+            <button id="btn-login" class="btn btn-primary btn-block">
+                Authenticate <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- View: Dashboard / Pump Select -->
+    <div id="view-dashboard" class="view">
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fa-solid fa-gas-pump"></i>
+                <span id="current-user-name">John Doe</span>
+            </div>
+            <div class="header-right">
+                <button id="btn-logout" class="icon-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <h2 class="section-title">Select Pump</h2>
+            <div id="pump-grid" class="pump-grid">
+                <!-- Pumps will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="view-dashboard">
+                <i class="fa-solid fa-gas-pump"></i>
+                <span>Pumps</span>
+            </button>
+            <button class="nav-btn" data-target="view-scanner">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Scan</span>
+            </button>
+            <button class="nav-btn" data-target="view-history">
+                <i class="fa-solid fa-receipt"></i>
+                <span>History</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- View: Active Pump Control -->
+    <div id="view-pump-control" class="view">
+        <header class="app-header">
+            <button id="btn-back-to-dash" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <span>Pump Controller</span>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+
+        <div class="page-content center-content">
+            <div class="pump-status-card">
+                <h1 id="ctrl-pump-id">Pump #--</h1>
+                <div class="status-badge" id="ctrl-pump-status">Unknown</div>
+
+                <div class="meter-display">
+                    <div class="meter-label">Volume Dispensed</div>
+                    <div class="meter-value" id="ctrl-pump-volume">0.00 <small>L</small></div>
+                </div>
+
+                <div class="meter-display primary">
+                    <div class="meter-label">Amount Payable</div>
+                    <div class="meter-value" id="ctrl-pump-amount">$0.00</div>
+                </div>
+
+                <p id="ctrl-pump-fuel" class="fuel-type-text">Fuel: --</p>
+            </div>
+
+            <div class="action-grid">
+                <button id="btn-auth-pump" class="btn btn-success btn-block" disabled>
+                    <i class="fa-solid fa-power-off"></i> Authorize Pump
+                </button>
+                <button id="btn-stop-pump" class="btn btn-danger btn-block" disabled>
+                    <i class="fa-solid fa-stop"></i> Stop & Lock
+                </button>
+                <button id="btn-pay-cash" class="btn btn-primary btn-block" disabled>
+                    <i class="fa-solid fa-money-bill"></i> Pay Cash
+                </button>
+                <button id="btn-pay-qr" class="btn btn-warning btn-block" disabled style="color: #000;">
+                    <i class="fa-solid fa-qrcode"></i> Fleet QR Scan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View: Scanner (QR) -->
+    <div id="view-scanner" class="view">
+        <header class="app-header">
+            <span>Fleet / Loyalty Scanner</span>
+        </header>
+
+        <div class="page-content scanner-content">
+            <div id="qr-reader"
+                style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000;">
+            </div>
+            <p class="scan-instructions">Align QR code within the frame to authorize payment or link loyalty account.
+            </p>
+
+            <div id="scan-result-card" class="result-card" style="display: none;">
+                <h3><i class="fa-solid fa-check-circle text-success"></i> Customer Found</h3>
+                <p id="scanned-customer-name">--</p>
+                <p id="scanned-customer-balance">Balance: $0.00</p>
+                <button id="btn-apply-scanned" class="btn btn-primary btn-block mt-3">Link to Current Pump</button>
+            </div>
+        </div>
+
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" data-target="view-dashboard">
+                <i class="fa-solid fa-gas-pump"></i>
+                <span>Pumps</span>
+            </button>
+            <button class="nav-btn active" data-target="view-scanner">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Scan</span>
+            </button>
+            <button class="nav-btn" data-target="view-history">
+                <i class="fa-solid fa-receipt"></i>
+                <span>History</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- View: History / Receipts -->
+    <div id="view-history" class="view">
+        <header class="app-header">
+            <span>My Shift Transactions</span>
+        </header>
+        <div class="page-content">
+            <div class="total-shift-card">
+                <p>Shift Total Collected</p>
+                <h2 id="shift-total-amount">$0.00</h2>
+            </div>
+
+            <h3 class="section-title mt-3">Recent Transactions</h3>
+            <ul id="history-list" class="history-list">
+                <!-- History Items loaded here -->
+                <li class="history-empty">No transactions yet.</li>
+            </ul>
+        </div>
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" data-target="view-dashboard">
+                <i class="fa-solid fa-gas-pump"></i>
+                <span>Pumps</span>
+            </button>
+            <button class="nav-btn" data-target="view-scanner">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Scan</span>
+            </button>
+            <button class="nav-btn active" data-target="view-history">
+                <i class="fa-solid fa-receipt"></i>
+                <span>History</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- HTML5 QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
