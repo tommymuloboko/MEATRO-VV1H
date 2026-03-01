@@ -29,10 +29,30 @@ document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
 });
 
 // --- Navigation Logic ---
+document.getElementById('nav-dashboard').onclick = (e) => {
+    if (e) e.preventDefault();
+    document.getElementById('nav-transactions').classList.remove('active');
+    document.getElementById('nav-attendants').classList.remove('active');
+    document.getElementById('nav-settings').classList.remove('active');
+    document.getElementById('nav-dashboard').classList.add('active');
+
+    // Remove active from dropdown items
+    document.querySelectorAll('.nav-dropdown-item').forEach(el => el.classList.remove('active'));
+
+    hideAllViews();
+    document.getElementById('dashboard-view').style.display = 'block';
+    const pos = document.getElementById('dashboard-pos');
+    if (pos) pos.style.display = 'flex';
+
+    // Optional: Refresh pump grid
+    if (typeof renderPumps === 'function') renderPumps();
+};
+
 document.getElementById('nav-transactions').onclick = (e) => {
     if (e) e.preventDefault();
     document.getElementById('nav-dashboard').classList.remove('active');
     document.getElementById('nav-attendants').classList.remove('active');
+    document.getElementById('nav-settings').classList.remove('active');
     document.getElementById('nav-transactions').classList.add('active');
 
     // Remote active from dropdown items
@@ -47,6 +67,7 @@ document.getElementById('nav-attendants').onclick = (e) => {
     if (e) e.preventDefault();
     document.getElementById('nav-dashboard').classList.remove('active');
     document.getElementById('nav-transactions').classList.remove('active');
+    document.getElementById('nav-settings').classList.remove('active');
     document.getElementById('nav-attendants').classList.add('active');
 
     // Remote active from dropdown items
