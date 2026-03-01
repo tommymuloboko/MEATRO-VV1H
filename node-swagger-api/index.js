@@ -1240,6 +1240,580 @@ app.get('/api/ai/vehicle-flow', (req, res) => {
     res.status(200).json(vehicleFlowData);
 });
 
+// --- Fleet Management APIs ---
+
+let fleetCustomers = [
+    {
+        id: 1,
+        siteId: 'SITE-001',
+        customerId: 'CUST-1001',
+        fullName: 'Acme Logistics Corp',
+        tradingName: 'Acme Trucking',
+        companyRegNum: 'REG-555123',
+        vatNum: 'VAT-999888',
+        email: 'billing@acmetrucking.com',
+        phone: '555-010-2020',
+        creditLimit: 5000.00,
+        regDate: '2025-01-15',
+        status: 'Active',
+        address: '123 Logistics Way, Industrial Park'
+    }
+];
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     FleetCustomer:
+ *       type: object
+ *       required:
+ *         - fullName
+ *       properties:
+ *         id:
+ *           type: integer
+ *         siteId:
+ *           type: string
+ *         customerId:
+ *           type: string
+ *         fullName:
+ *           type: string
+ *         tradingName:
+ *           type: string
+ *         companyRegNum:
+ *           type: string
+ *         vatNum:
+ *           type: string
+ *         email:
+ *           type: string
+ *         phone:
+ *           type: string
+ *         creditLimit:
+ *           type: number
+ *         regDate:
+ *           type: string
+ *           format: date
+ *         status:
+ *           type: string
+ *         address:
+ *           type: string
+ */
+
+/**
+ * @swagger
+ * /api/fleet/customers:
+ *   get:
+ *     summary: Get all fleet customers
+ *     tags: [Fleet Management]
+ *     responses:
+ *       200:
+ *         description: List of fleet customers
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/FleetCustomer'
+ */
+app.get('/api/fleet/customers', (req, res) => {
+    res.status(200).json(fleetCustomers);
+});
+
+/**
+ * @swagger
+ * /api/fleet/customers:
+ *   post:
+ *     summary: Register a new fleet customer
+ *     tags: [Fleet Management]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/FleetCustomer'
+ *     responses:
+ *       201:
+ *         description: Customer successfully created
+ */
+app.post('/api/fleet/customers', (req, res) => {
+    const newCustomer = {
+        id: fleetCustomers.length > 0 ? fleetCustomers[fleetCustomers.length - 1].id + 1 : 1,
+        siteId: req.body.siteId || '',
+        customerId: req.body.customerId || `CUST-${Math.floor(1000 + Math.random() * 9000)}`,
+        fullName: req.body.fullName,
+        tradingName: req.body.tradingName || '',
+        companyRegNum: req.body.companyRegNum || '',
+        vatNum: req.body.vatNum || '',
+        email: req.body.email || '',
+        phone: req.body.phone || '',
+        creditLimit: req.body.creditLimit || 0,
+        regDate: req.body.regDate || new Date().toISOString().split('T')[0],
+        status: req.body.status || 'Active',
+        address: req.body.address || ''
+    };
+    fleetCustomers.push(newCustomer);
+    res.status(201).json(newCustomer);
+});
+
+let fleetVehicles = [
+    {
+        id: 1,
+        vehicleId: 'VEH-001',
+        customerId: 'CUST-1001',
+        registrationNumber: 'XYZ-1234',
+        makeModel: 'Ford Transit',
+        fuelTypePref: 'Diesel',
+        rfidTagId: 'RFID-987654321'
+    }
+];
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     FleetVehicle:
+ *       type: object
+ *       required:
+ *         - registrationNumber
+ *         - customerId
+ *       properties:
+ *         id:
+ *           type: integer
+ *         vehicleId:
+ *           type: string
+ *         customerId:
+ *           type: string
+ *         registrationNumber:
+ *           type: string
+ *         makeModel:
+ *           type: string
+ *         fuelTypePref:
+ *           type: string
+ *         rfidTagId:
+ *           type: string
+ */
+
+/**
+ * @swagger
+ * /api/fleet/vehicles:
+ *   get:
+ *     summary: Get all fleet vehicles
+ *     tags: [Fleet Management]
+ *     responses:
+ *       200:
+ *         description: List of fleet vehicles
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/FleetVehicle'
+ */
+app.get('/api/fleet/vehicles', (req, res) => {
+    res.status(200).json(fleetVehicles);
+});
+
+/**
+ * @swagger
+ * /api/fleet/vehicles:
+ *   post:
+ *     summary: Register a new fleet vehicle
+ *     tags: [Fleet Management]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/FleetVehicle'
+ *     responses:
+ *       201:
+ *         description: Vehicle successfully created
+ */
+app.post('/api/fleet/vehicles', (req, res) => {
+    const newVehicle = {
+        id: fleetVehicles.length > 0 ? fleetVehicles[fleetVehicles.length - 1].id + 1 : 1,
+        vehicleId: req.body.vehicleId || `VEH-${Math.floor(1000 + Math.random() * 9000)}`,
+        customerId: req.body.customerId,
+        registrationNumber: req.body.registrationNumber,
+        makeModel: req.body.makeModel || '',
+        fuelTypePref: req.body.fuelTypePref || 'Any',
+        rfidTagId: req.body.rfidTagId || ''
+    };
+    fleetVehicles.push(newVehicle);
+    res.status(201).json(newVehicle);
+});
+
+
+let loyaltyAccounts = [
+    {
+        id: 1,
+        accountId: 'LOY-1001',
+        customerId: 'CUST-1001',
+        balance: 150.00,
+        points: 500,
+        tierLevel: 'Gold',
+        lastTopUp: '2023-11-01'
+    }
+];
+
+let loyaltyTransactions = [
+    {
+        id: 1,
+        trxId: 'TRX-101',
+        accountId: 'LOY-1001',
+        type: 'TopUp',
+        amount: 50.00,
+        points: 50,
+        date: '2023-11-01T10:00:00Z'
+    }
+];
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     LoyaltyAccount:
+ *       type: object
+ *       required:
+ *         - customerId
+ *       properties:
+ *         id:
+ *           type: integer
+ *         accountId:
+ *           type: string
+ *         customerId:
+ *           type: string
+ *         balance:
+ *           type: number
+ *         points:
+ *           type: integer
+ *         tierLevel:
+ *           type: string
+ *         lastTopUp:
+ *           type: string
+ *           format: date
+ *     LoyaltyTransaction:
+ *       type: object
+ *       required:
+ *         - accountId
+ *       properties:
+ *         id:
+ *           type: integer
+ *         trxId:
+ *           type: string
+ *         accountId:
+ *           type: string
+ *         type:
+ *           type: string
+ *         amount:
+ *           type: number
+ *         points:
+ *           type: integer
+ *         date:
+ *           type: string
+ *           format: date-time
+ */
+
+/**
+ * @swagger
+ * /api/fleet/loyalty:
+ *   get:
+ *     summary: Get all loyalty accounts
+ *     tags: [Fleet Management]
+ *     responses:
+ *       200:
+ *         description: List of loyalty accounts
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/LoyaltyAccount'
+ */
+app.get('/api/fleet/loyalty', (req, res) => {
+    res.status(200).json(loyaltyAccounts);
+});
+
+/**
+ * @swagger
+ * /api/fleet/loyalty:
+ *   post:
+ *     summary: Create a new loyalty account
+ *     tags: [Fleet Management]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoyaltyAccount'
+ *     responses:
+ *       201:
+ *         description: Account successfully created
+ */
+app.post('/api/fleet/loyalty', (req, res) => {
+    const newAccount = {
+        id: loyaltyAccounts.length > 0 ? loyaltyAccounts[loyaltyAccounts.length - 1].id + 1 : 1,
+        accountId: req.body.accountId || `LOY-${Math.floor(1000 + Math.random() * 9000)}`,
+        customerId: req.body.customerId,
+        balance: req.body.balance || 0,
+        points: req.body.points || 0,
+        tierLevel: req.body.tierLevel || 'Bronze',
+        lastTopUp: req.body.lastTopUp || new Date().toISOString().split('T')[0]
+    };
+    loyaltyAccounts.push(newAccount);
+    res.status(201).json(newAccount);
+});
+
+/**
+ * @swagger
+ * /api/fleet/loyalty/transactions:
+ *   get:
+ *     summary: Get all loyalty transactions
+ *     tags: [Fleet Management]
+ *     responses:
+ *       200:
+ *         description: List of loyalty transactions
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/LoyaltyTransaction'
+ */
+app.get('/api/fleet/loyalty/transactions', (req, res) => {
+    res.status(200).json(loyaltyTransactions);
+});
+
+/**
+ * @swagger
+ * /api/fleet/loyalty/transactions:
+ *   post:
+ *     summary: Create a new loyalty transaction
+ *     tags: [Fleet Management]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoyaltyTransaction'
+ *     responses:
+ *       201:
+ *         description: Transaction successfully recorded
+ */
+app.post('/api/fleet/loyalty/transactions', (req, res) => {
+    const newTrx = {
+        id: loyaltyTransactions.length > 0 ? loyaltyTransactions[loyaltyTransactions.length - 1].id + 1 : 1,
+        trxId: `TRX-${Math.floor(100 + Math.random() * 900)}`,
+        accountId: req.body.accountId,
+        type: req.body.type || 'Event',
+        amount: req.body.amount || 0,
+        points: req.body.points || 0,
+        date: req.body.date || new Date().toISOString()
+    };
+    loyaltyTransactions.push(newTrx);
+
+    // Auto-update the balance and points in the corresponding account if requested
+    const acc = loyaltyAccounts.find(a => a.accountId === newTrx.accountId);
+    if (acc) {
+        if (newTrx.type === 'TopUp') {
+            acc.balance += newTrx.amount;
+        } else if (newTrx.type === 'Purchase') {
+            acc.balance -= newTrx.amount;
+        }
+        acc.points += newTrx.points;
+        if (newTrx.type === 'TopUp') {
+            acc.lastTopUp = new Date().toISOString().split('T')[0];
+        }
+    }
+
+    res.status(201).json(newTrx);
+});
+
+
+let managerOrders = [
+    {
+        id: 1,
+        orderId: 'ORD-1001',
+        customerId: 'CUST-1001',
+        driverId: 'DVR-1001',
+        vehicleId: 'VEH-001',
+        volumeLiters: 150,
+        totalCost: 225.00,
+        status: 'Pending',
+        otp: null,
+        date: new Date().toISOString()
+    },
+    {
+        id: 2,
+        orderId: 'ORD-1002',
+        customerId: 'CUST-3211',
+        driverId: 'DVR-3211',
+        vehicleId: 'VEH-002',
+        volumeLiters: 50,
+        totalCost: 75.00,
+        status: 'Approved',
+        otp: '123456',
+        date: new Date().toISOString()
+    }
+];
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     ManagerOrder:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *         orderId:
+ *           type: string
+ *         customerId:
+ *           type: string
+ *         driverId:
+ *           type: string
+ *         vehicleId:
+ *           type: string
+ *         volumeLiters:
+ *           type: number
+ *         totalCost:
+ *           type: number
+ *         status:
+ *           type: string
+ *           description: e.g., Pending, Approved, Completed, Cancelled
+ *         otp:
+ *           type: string
+ *           description: 6-digit OTP assigned after approval
+ *         date:
+ *           type: string
+ *           format: date-time
+ */
+
+/**
+ * @swagger
+ * /api/fleet/manager-orders:
+ *   get:
+ *     summary: Get all station manager orders
+ *     tags: [Fleet Management]
+ *     responses:
+ *       200:
+ *         description: List of manager orders
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/ManagerOrder'
+ */
+app.get('/api/fleet/manager-orders', (req, res) => {
+    res.status(200).json(managerOrders);
+});
+
+/**
+ * @swagger
+ * /api/fleet/manager-orders/{id}/approve:
+ *   post:
+ *     summary: Approve an order and generate OTP
+ *     tags: [Fleet Management]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The order ID
+ *     responses:
+ *       200:
+ *         description: Order approved and OTP generated
+ *       404:
+ *         description: Order not found
+ *       400:
+ *         description: Order cannot be approved (wrong state)
+ */
+app.post('/api/fleet/manager-orders/:id/approve', (req, res) => {
+    const orderId = parseInt(req.params.id);
+    const order = managerOrders.find(o => o.id === orderId);
+
+    if (!order) {
+        return res.status(404).json({ message: 'Order not found' });
+    }
+
+    if (order.status !== 'Pending') {
+        return res.status(400).json({ message: 'Order is not in a Pending state' });
+    }
+
+    // Generate random 6-digit OTP
+    const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+    order.status = 'Approved';
+    order.otp = generatedOtp;
+
+    res.status(200).json({
+        message: 'Order approved successfully',
+        orderId: order.orderId,
+        otp: generatedOtp,
+        order: order
+    });
+});
+
+/**
+ * @swagger
+ * /api/fleet/manager-orders/{id}/verify-otp:
+ *   post:
+ *     summary: Verify OTP for an approved order
+ *     tags: [Fleet Management]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The order ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - otp
+ *             properties:
+ *               otp:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: OTP verified and order completed
+ *       400:
+ *         description: Invalid OTP or order state
+ *       404:
+ *         description: Order not found
+ */
+app.post('/api/fleet/manager-orders/:id/verify-otp', (req, res) => {
+    const orderId = parseInt(req.params.id);
+    const providedOtp = req.body.otp;
+    const order = managerOrders.find(o => o.id === orderId);
+
+    if (!order) {
+        return res.status(404).json({ message: 'Order not found' });
+    }
+
+    if (order.status !== 'Approved') {
+        return res.status(400).json({ message: 'Order is not waiting for OTP verification (not Approved)' });
+    }
+
+    if (order.otp !== providedOtp) {
+        return res.status(400).json({ message: 'Invalid OTP provided' });
+    }
+
+    // OTP matches, mark order as completed
+    order.status = 'Completed';
+    order.otp = null; // Clear OTP after successful use
+
+    res.status(200).json({
+        message: 'OTP verified successfully. Order completed.',
+        order: order
+    });
+});
+
 // --- Start the Server ---
 
 /**

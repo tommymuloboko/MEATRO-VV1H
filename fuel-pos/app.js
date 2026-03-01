@@ -463,6 +463,43 @@ if (navCompFlow) {
     };
 }
 
+// --- Fleet Loyalty Navigation Add ---
+const navFleetLoyalty = document.getElementById('nav-fleet-loyalty');
+if (navFleetLoyalty) {
+    navFleetLoyalty.onclick = (e) => {
+        if (e) e.preventDefault();
+        document.getElementById('nav-dashboard').classList.remove('active');
+        document.getElementById('nav-transactions').classList.remove('active');
+        document.getElementById('nav-attendants').classList.remove('active');
+        document.getElementById('nav-settings').classList.remove('active');
+        document.querySelectorAll('.nav-dropdown-item').forEach(el => el.classList.remove('active'));
+        navFleetLoyalty.classList.add('active');
+
+        hideAllViews();
+        const v = document.getElementById('fleet-loyalty-view');
+        if (v) v.style.display = 'flex';
+        fetchLoyaltyAccounts();
+    };
+}
+
+const navFleetLoyaltyTrx = document.getElementById('nav-fleet-loyalty-trx');
+if (navFleetLoyaltyTrx) {
+    navFleetLoyaltyTrx.onclick = (e) => {
+        if (e) e.preventDefault();
+        document.getElementById('nav-dashboard').classList.remove('active');
+        document.getElementById('nav-transactions').classList.remove('active');
+        document.getElementById('nav-attendants').classList.remove('active');
+        document.getElementById('nav-settings').classList.remove('active');
+        document.querySelectorAll('.nav-dropdown-item').forEach(el => el.classList.remove('active'));
+        navFleetLoyaltyTrx.classList.add('active');
+
+        hideAllViews();
+        const v = document.getElementById('fleet-loyalty-trx-view');
+        if (v) v.style.display = 'flex';
+        fetchLoyaltyTransactions();
+    };
+}
+
 
 function hideAllViews() {
     document.getElementById('dashboard-view').style.display = 'none';
@@ -479,7 +516,8 @@ function hideAllViews() {
         'sales-record-view', 'end-shift-view', 'store-items-view', 'deliveries-view',
         'x-read-view', 'z-read-view', 'shift-financials-view',
         'comp-staff-view', 'comp-safety-view', 'comp-cctv-view', 'comp-flow-view',
-        'fleet-customer-view', 'fleet-vehicle-view', 'fleet-driver-view', 'fleet-manager-orders-view'
+        'fleet-customer-view', 'fleet-vehicle-view', 'fleet-driver-view', 'fleet-manager-orders-view',
+        'fleet-loyalty-view', 'fleet-loyalty-trx-view'
     ];
 
     viewIds.forEach(id => {
@@ -1832,25 +1870,518 @@ renderPumps();
 // --- Fleet & Customer Fetch Logic ---
 
 async function fetchCustomers() {
-    // To be implemented
+    try {
+        const response = await fetch('http://localhost:3000/api/fleet/customers');
+        const data = await response.json();
+        const tbody = document.getElementById('fleet-customer-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="padding: 16px; text-align: center; color: var(--text-muted);">No customers found.</td></tr>';
+            return;
+        }
+
+        data.forEach(c => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${c.id}</td>
+                <td>${c.fullName || c.tradingName || 'N/A'}</td>
+                <td>${c.email || 'N/A'}</td>
+                <td>$${(c.creditLimit || 0).toFixed(2)}</td>
+                <td><span style="background: ${c.status === 'Active' ? 'var(--status-success)' : 'var(--status-warning)'}; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${c.status || 'Active'}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Error fetching customers:', err);
+    }
 }
+
+// Add Customer Logic
+const addCustomerBtn = document.getElementById('add-customer-btn');
+const addCustomerPanel = document.getElementById('add-customer-panel');
+const cancelCustomerBtn = document.getElementById('cancel-customer-btn');
+const saveCustomerBtn = document.getElementById('save-customer-btn');
+
+if (addCustomerBtn) {
+    addCustomerBtn.onclick = () => {
+        addCustomerPanel.style.display = 'flex';
+        // Clear all fields
+        document.getElementById('new-customer-siteid').value = '';
+        document.getElementById('new-customer-id').value = '';
+        document.getElementById('new-customer-fullname').value = '';
+        document.getElementById('new-customer-tradingname').value = '';
+        document.getElementById('new-customer-compregnum').value = '';
+        document.getElementById('new-customer-vat').value = '';
+        document.getElementById('new-customer-email').value = '';
+        document.getElementById('new-customer-phone').value = '';
+        document.getElementById('new-customer-creditlimit').value = '';
+        document.getElementById('new-customer-regdate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('new-customer-status').value = 'Active';
+        document.getElementById('new-customer-address').value = '';
+        document.getElementById('new-customer-siteid').focus();
+    };
+}
+
+if (cancelCustomerBtn) {
+    cancelCustomerBtn.onclick = () => {
+        addCustomerPanel.style.display = 'none';
+    };
+}
+
+if (saveCustomerBtn) {
+    saveCustomerBtn.onclick = async () => {
+        const payload = {
+            siteId: document.getElementById('new-customer-siteid').value.trim(),
+            customerId: document.getElementById('new-customer-id').value.trim(),
+            fullName: document.getElementById('new-customer-fullname').value.trim(),
+            tradingName: document.getElementById('new-customer-tradingname').value.trim(),
+            companyRegNum: document.getElementById('new-customer-compregnum').value.trim(),
+            vatNum: document.getElementById('new-customer-vat').value.trim(),
+            email: document.getElementById('new-customer-email').value.trim(),
+            phone: document.getElementById('new-customer-phone').value.trim(),
+            creditLimit: parseFloat(document.getElementById('new-customer-creditlimit').value) || 0,
+            regDate: document.getElementById('new-customer-regdate').value,
+            status: document.getElementById('new-customer-status').value,
+            address: document.getElementById('new-customer-address').value.trim()
+        };
+
+        if (!payload.fullName) {
+            alert('Full Name is required.');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:3000/api/fleet/customers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('Customer successfully added!');
+                addCustomerPanel.style.display = 'none';
+                fetchCustomers();
+            } else {
+                const err = await response.json();
+                alert(`Failed to save customer: ${err.message || 'Unknown error'}`);
+            }
+        } catch (err) {
+            console.error('API Error:', err);
+            alert('Error connecting to backend API.');
+        }
+    };
+}
+
+// --- Fleet Vehicle Logic ---
 
 async function fetchVehicles() {
-    // To be implemented
+    try {
+        const response = await fetch('http://localhost:3000/api/fleet/vehicles');
+        const data = await response.json();
+        const tbody = document.getElementById('fleet-vehicle-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: var(--text-muted);">No vehicles found.</td></tr>';
+            return;
+        }
+
+        data.forEach(v => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${v.vehicleId || v.id}</td>
+                <td>${v.customerId || 'N/A'}</td>
+                <td>${v.registrationNumber || v.plate}</td>
+                <td>${v.makeModel || 'N/A'}</td>
+                <td>${v.fuelTypePref || 'Any'}</td>
+                <td><span style="font-family: monospace;">${v.rfidTagId || 'None'}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Error fetching vehicles:', err);
+    }
 }
 
-async function fetchDrivers() {
-    // To be implemented
+// Add Vehicle Logic
+const addVehicleBtn = document.getElementById('add-vehicle-btn');
+const addVehiclePanel = document.getElementById('add-vehicle-panel');
+const cancelVehicleBtn = document.getElementById('cancel-vehicle-btn');
+const saveVehicleBtn = document.getElementById('save-vehicle-btn');
+
+if (addVehicleBtn) {
+    addVehicleBtn.onclick = () => {
+        addVehiclePanel.style.display = 'flex';
+        document.getElementById('new-vehicle-id').value = '';
+        document.getElementById('new-vehicle-customer').value = '';
+        document.getElementById('new-vehicle-plate').value = '';
+        document.getElementById('new-vehicle-model').value = '';
+        document.getElementById('new-vehicle-fueltype').value = 'Any';
+        document.getElementById('new-vehicle-rfid').value = '';
+        document.getElementById('new-vehicle-id').focus();
+    };
 }
+
+if (cancelVehicleBtn) {
+    cancelVehicleBtn.onclick = () => {
+        addVehiclePanel.style.display = 'none';
+    };
+}
+
+if (saveVehicleBtn) {
+    saveVehicleBtn.onclick = async () => {
+        const payload = {
+            vehicleId: document.getElementById('new-vehicle-id').value.trim(),
+            customerId: document.getElementById('new-vehicle-customer').value.trim(),
+            registrationNumber: document.getElementById('new-vehicle-plate').value.trim(),
+            makeModel: document.getElementById('new-vehicle-model').value.trim(),
+            fuelTypePref: document.getElementById('new-vehicle-fueltype').value,
+            rfidTagId: document.getElementById('new-vehicle-rfid').value.trim()
+        };
+
+        if (!payload.registrationNumber || !payload.customerId) {
+            alert('Registration Number and Customer ID are required.');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:3000/api/fleet/vehicles', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('Vehicle successfully added!');
+                addVehiclePanel.style.display = 'none';
+                fetchVehicles();
+            } else {
+                const err = await response.json();
+                alert(`Failed to save vehicle: ${err.message || 'Unknown error'}`);
+            }
+        } catch (err) {
+            console.error('API Error:', err);
+            alert('Error connecting to backend API.');
+        }
+    };
+}
+
+// --- Fleet Loyalty Logic ---
+
+async function fetchLoyaltyAccounts() {
+    try {
+        const response = await fetch('http://localhost:3000/api/fleet/loyalty');
+        const data = await response.json();
+        const tbody = document.getElementById('fleet-loyalty-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: var(--text-muted);">No loyalty accounts found.</td></tr>';
+            return;
+        }
+
+        data.forEach(acc => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${acc.accountId || acc.id}</td>
+                <td>${acc.customerId || 'N/A'}</td>
+                <td style="font-weight: bold; color: var(--accent-secondary);">$${(acc.balance || 0).toFixed(2)}</td>
+                <td><i class="fa-solid fa-star" style="color: gold; margin-right:4px;"></i>${Math.floor(acc.points) || 0}</td>
+                <td><span style="background: var(--btn-primary); padding: 4px 8px; border-radius: 4px; font-size: 12px; color:#fff;">${acc.tierLevel || 'Bronze'}</span></td>
+                <td>${acc.lastTopUp || 'N/A'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Error fetching loyalty accounts:', err);
+    }
+}
+
+// Add Loyalty Account Logic
+const addLoyaltyAccBtn = document.getElementById('add-loyalty-acc-btn');
+const addLoyaltyAccPanel = document.getElementById('add-loyalty-acc-panel');
+const cancelLoyaltyAccBtn = document.getElementById('cancel-loyalty-acc-btn');
+const saveLoyaltyAccBtn = document.getElementById('save-loyalty-acc-btn');
+
+if (addLoyaltyAccBtn) {
+    addLoyaltyAccBtn.onclick = () => {
+        addLoyaltyAccPanel.style.display = 'flex';
+        document.getElementById('new-loyalty-id').value = '';
+        document.getElementById('new-loyalty-customer').value = '';
+        document.getElementById('new-loyalty-balance').value = '';
+        document.getElementById('new-loyalty-points').value = '';
+        document.getElementById('new-loyalty-tier').value = 'Bronze';
+        document.getElementById('new-loyalty-topup').value = new Date().toISOString().split('T')[0];
+    };
+}
+
+if (cancelLoyaltyAccBtn) {
+    cancelLoyaltyAccBtn.onclick = () => {
+        addLoyaltyAccPanel.style.display = 'none';
+    };
+}
+
+if (saveLoyaltyAccBtn) {
+    saveLoyaltyAccBtn.onclick = async () => {
+        const payload = {
+            accountId: document.getElementById('new-loyalty-id').value.trim(),
+            customerId: document.getElementById('new-loyalty-customer').value.trim(),
+            balance: parseFloat(document.getElementById('new-loyalty-balance').value) || 0,
+            points: parseInt(document.getElementById('new-loyalty-points').value) || 0,
+            tierLevel: document.getElementById('new-loyalty-tier').value,
+            lastTopUp: document.getElementById('new-loyalty-topup').value
+        };
+
+        if (!payload.customerId) {
+            alert('Customer ID is required.');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:3000/api/fleet/loyalty', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('Loyalty Account successfully added!');
+                addLoyaltyAccPanel.style.display = 'none';
+                fetchLoyaltyAccounts();
+            } else {
+                const err = await response.json();
+                alert(`Failed to save account: ${err.message || 'Unknown error'}`);
+            }
+        } catch (err) {
+            console.error('API Error:', err);
+            alert('Error connecting to backend API.');
+        }
+    };
+}
+
+async function fetchLoyaltyTransactions() {
+    try {
+        const response = await fetch('http://localhost:3000/api/fleet/loyalty/transactions');
+        const data = await response.json();
+        const tbody = document.getElementById('fleet-loyalty-trx-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="padding: 16px; text-align: center; color: var(--text-muted);">No transactions found.</td></tr>';
+            return;
+        }
+
+        data.forEach(trx => {
+            const tr = document.createElement('tr');
+            let amtStr = trx.amount ? `$${trx.amount.toFixed(2)}` : '-';
+            let ptsStr = trx.points ? (trx.points > 0 ? `+${trx.points}` : trx.points) : '-';
+
+            let ptsColor = trx.points > 0 ? 'var(--status-success)' : (trx.points < 0 ? 'var(--status-danger)' : 'inherit');
+
+            tr.innerHTML = `
+                <td>${trx.trxId || trx.id}</td>
+                <td>${trx.accountId || 'N/A'}</td>
+                <td><span style="background:var(--panel-border); padding:2px 6px; border-radius:4px; font-size:12px;">${trx.type || 'Event'}</span></td>
+                <td>${amtStr}</td>
+                <td style="font-weight:bold; color:${ptsColor};">${ptsStr}</td>
+                <td>${new Date(trx.date).toLocaleString()}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Error fetching loyalty transactions:', err);
+    }
+}
+
+// Add Loyalty Transaction Logic
+const addLoyaltyTrxBtn = document.getElementById('add-loyalty-trx-btn');
+const addLoyaltyTrxPanel = document.getElementById('add-loyalty-trx-panel');
+const cancelLoyaltyTrxBtn = document.getElementById('cancel-loyalty-trx-btn');
+const saveLoyaltyTrxBtn = document.getElementById('save-loyalty-trx-btn');
+
+if (addLoyaltyTrxBtn) {
+    addLoyaltyTrxBtn.onclick = () => {
+        addLoyaltyTrxPanel.style.display = 'flex';
+        document.getElementById('new-trx-account').value = '';
+        document.getElementById('new-trx-type').value = 'TopUp';
+        document.getElementById('new-trx-amount').value = '';
+        document.getElementById('new-trx-points').value = '';
+    };
+}
+
+if (cancelLoyaltyTrxBtn) {
+    cancelLoyaltyTrxBtn.onclick = () => {
+        addLoyaltyTrxPanel.style.display = 'none';
+    };
+}
+
+if (saveLoyaltyTrxBtn) {
+    saveLoyaltyTrxBtn.onclick = async () => {
+        const payload = {
+            accountId: document.getElementById('new-trx-account').value.trim(),
+            type: document.getElementById('new-trx-type').value,
+            amount: parseFloat(document.getElementById('new-trx-amount').value) || 0,
+            points: parseInt(document.getElementById('new-trx-points').value) || 0,
+            date: new Date().toISOString()
+        };
+
+        if (!payload.accountId) {
+            alert('Account ID is required.');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:3000/api/fleet/loyalty/transactions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('Transaction successfully recorded!');
+                addLoyaltyTrxPanel.style.display = 'none';
+                fetchLoyaltyTransactions();
+            } else {
+                const err = await response.json();
+                alert(`Failed to save transaction: ${err.message || 'Unknown error'}`);
+            }
+        } catch (err) {
+            console.error('API Error:', err);
+            alert('Error connecting to backend API.');
+        }
+    };
+}
+
+let currentVerifyOrderId = null;
 
 async function fetchManagerOrders() {
-    // To be implemented
+    try {
+        const response = await fetch('http://localhost:3000/api/fleet/manager-orders');
+        const data = await response.json();
+        const tbody = document.getElementById('fleet-manager-orders-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="padding: 16px; text-align: center; color: var(--text-muted);">No manager orders found.</td></tr>';
+            return;
+        }
+
+        data.forEach(order => {
+            const tr = document.createElement('tr');
+
+            let statusBadge = '';
+            if (order.status === 'Pending') {
+                statusBadge = '<span style="background: var(--status-warning); padding: 4px 8px; border-radius: 4px; font-size: 12px; color:#fff;">Pending</span>';
+            } else if (order.status === 'Approved') {
+                statusBadge = '<span style="background: var(--status-info); padding: 4px 8px; border-radius: 4px; font-size: 12px; color:#fff;">Approved</span>';
+            } else if (order.status === 'Completed') {
+                statusBadge = '<span style="background: var(--status-success); padding: 4px 8px; border-radius: 4px; font-size: 12px; color:#fff;">Completed</span>';
+            } else {
+                statusBadge = `<span style="background: var(--text-muted); padding: 4px 8px; border-radius: 4px; font-size: 12px; color:#fff;">${order.status}</span>`;
+            }
+
+            let actionBtn = '';
+            if (order.status === 'Pending') {
+                actionBtn = `<button class="qb-button" onclick="approveOrder(${order.id})" style="padding: 4px 12px; font-size: 12px;">Approve</button>`;
+            } else if (order.status === 'Approved') {
+                actionBtn = `<button class="qb-button secondary" onclick="openOtpVerification(${order.id})" style="padding: 4px 12px; font-size: 12px; background: var(--status-info); border-color: var(--status-info); color: white;">Verify OTP</button>`;
+            } else {
+                actionBtn = '-';
+            }
+
+            tr.innerHTML = `
+                <td>${order.orderId}</td>
+                <td>${order.customerId}</td>
+                <td>${order.driverId}</td>
+                <td>${order.vehicleId}</td>
+                <td>${order.volumeLiters}</td>
+                <td style="font-weight: bold;">$${order.totalCost.toFixed(2)}</td>
+                <td>${statusBadge}</td>
+                <td style="font-family: monospace; letter-spacing: 1px;">${order.otp ? '🔑 ' + order.otp : '-'}</td>
+                <td>${actionBtn}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Error fetching manager orders:', err);
+    }
 }
 
 async function approveOrder(orderId) {
-    // To be implemented
+    try {
+        const response = await fetch(`http://localhost:3000/api/fleet/manager-orders/${orderId}/approve`, {
+            method: 'POST'
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert(`Order Approved! The generated OTP is: ${data.otp}`);
+            fetchManagerOrders(); // Refresh table
+        } else {
+            alert(`Failed to approve: ${data.message || 'Unknown error'}`);
+        }
+    } catch (err) {
+        console.error('API Error:', err);
+        alert('Error connecting to backend API.');
+    }
 }
 
-async function validateAttendantOTP(otp) {
+function openOtpVerification(orderId) {
+    currentVerifyOrderId = orderId;
+    document.getElementById('verify-otp-input').value = '';
+    document.getElementById('otp-validation-modal').style.display = 'flex';
+}
+
+const cancelOtpBtn = document.getElementById('cancel-otp-btn');
+if (cancelOtpBtn) {
+    cancelOtpBtn.onclick = () => {
+        document.getElementById('otp-validation-modal').style.display = 'none';
+        currentVerifyOrderId = null;
+    };
+}
+
+const verifyOtpBtn = document.getElementById('verify-otp-btn');
+if (verifyOtpBtn) {
+    verifyOtpBtn.onclick = async () => {
+        if (!currentVerifyOrderId) return;
+
+        const otpVal = document.getElementById('verify-otp-input').value.trim();
+        if (!otpVal) {
+            alert('Please enter an OTP.');
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:3000/api/fleet/manager-orders/${currentVerifyOrderId}/verify-otp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ otp: otpVal })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('Success! OTP Verified and order is now Completed.');
+                document.getElementById('otp-validation-modal').style.display = 'none';
+                currentVerifyOrderId = null;
+                fetchManagerOrders(); // Refresh table
+            } else {
+                alert(`Verification failed: ${data.message || 'Invalid OTP'}`);
+            }
+        } catch (err) {
+            console.error('API Error:', err);
+            alert('Error connecting to backend API.');
+        }
+    };
+}
+
+async function fetchDrivers() {
     // To be implemented
 }

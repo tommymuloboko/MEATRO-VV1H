@@ -87,6 +87,8 @@
                         <a href="#" class="nav-dropdown-item" id="nav-fleet-vehicle">Vehicle Registration</a>
                         <a href="#" class="nav-dropdown-item" id="nav-fleet-driver">Driver Registration</a>
                         <a href="#" class="nav-dropdown-item" id="nav-fleet-manager">Station Manager Orders</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-loyalty">Loyalty & Accounts</a>
+                        <a href="#" class="nav-dropdown-item" id="nav-fleet-loyalty-trx">Loyalty Transactions</a>
                     </div>
                 </div>
                 <a href="#" class="nav-item" id="nav-attendants"><i class="fa-solid fa-users"></i> Attendants</a>
@@ -1122,20 +1124,65 @@
                     </table>
                 </div>
                 <div class="glass-panel" id="add-customer-panel"
-                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border); overflow-y: auto;">
                     <h3>New Customer</h3>
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label>Company Name</label>
-                        <input type="text" id="new-customer-name" placeholder="E.g. Acme Trucking">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Site ID</label>
+                            <input type="text" id="new-customer-siteid" placeholder="Site ID">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Customer ID</label>
+                            <input type="text" id="new-customer-id" placeholder="Auto-generated if blank">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Full Name</label>
+                            <input type="text" id="new-customer-fullname" placeholder="Full Name">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Trading Name</label>
+                            <input type="text" id="new-customer-tradingname" placeholder="Trading Name">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Company Reg Num</label>
+                            <input type="text" id="new-customer-compregnum" placeholder="Registration Number">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>VAT Reg Num</label>
+                            <input type="text" id="new-customer-vat" placeholder="VAT Number">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Email</label>
+                            <input type="email" id="new-customer-email" placeholder="Email Address">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Phone Number</label>
+                            <input type="text" id="new-customer-phone" placeholder="Phone Number">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Credit Limit</label>
+                            <input type="number" id="new-customer-creditlimit" placeholder="0.00">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Registration Date</label>
+                            <input type="date" id="new-customer-regdate">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label>Status</label>
+                            <select id="new-customer-status"
+                                style="padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 6px; font-size: 14px; outline: none; background: #fff;">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label>Contact Person</label>
-                        <input type="text" id="new-customer-contact" placeholder="E.g. Jane Doe">
+                        <label>Address</label>
+                        <textarea id="new-customer-address" placeholder="Full Address"
+                            style="padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border); resize: vertical; min-height: 60px;"></textarea>
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label>Initial Balance</label>
-                        <input type="number" id="new-customer-balance" placeholder="0.00">
-                    </div>
+
                     <div style="display: flex; gap: 12px; margin-top: auto;">
                         <button id="save-customer-btn" class="qb-button" style="flex: 1;">Save</button>
                         <button id="cancel-customer-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
@@ -1158,20 +1205,30 @@
                     <table class="data-table" style="width: 100%;">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>License Plate</th>
+                                <th>Vehicle ID</th>
+                                <th>Customer ID</th>
+                                <th>Reg Number</th>
                                 <th>Make/Model</th>
-                                <th>Linked Customer</th>
+                                <th>Fuel Pref</th>
+                                <th>RFID Tag</th>
                             </tr>
                         </thead>
                         <tbody id="fleet-vehicle-body"></tbody>
                     </table>
                 </div>
                 <div class="glass-panel" id="add-vehicle-panel"
-                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border);">
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border); overflow-y: auto;">
                     <h3>New Vehicle</h3>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label>License Plate</label>
+                        <label>Vehicle ID</label>
+                        <input type="text" id="new-vehicle-id" placeholder="Auto-generated if blank">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Customer ID (FK)</label>
+                        <input type="text" id="new-vehicle-customer" placeholder="Customer ID">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Registration Number</label>
                         <input type="text" id="new-vehicle-plate" placeholder="E.g. XYZ-1234">
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -1179,8 +1236,18 @@
                         <input type="text" id="new-vehicle-model" placeholder="E.g. Ford Transit">
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label>Customer ID</label>
-                        <input type="number" id="new-vehicle-customer" placeholder="Customer ID">
+                        <label>Fuel Type Preference</label>
+                        <select id="new-vehicle-fueltype"
+                            style="padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border); background: #fff;">
+                            <option value="Any">Any</option>
+                            <option value="Regular 87">Regular 87</option>
+                            <option value="Premium 93">Premium 93</option>
+                            <option value="Diesel">Diesel</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>RFID Tag ID</label>
+                        <input type="text" id="new-vehicle-rfid" placeholder="Scan or type RFID">
                     </div>
                     <div style="display: flex; gap: 12px; margin-top: auto;">
                         <button id="save-vehicle-btn" class="qb-button" style="flex: 1;">Save</button>
@@ -1269,6 +1336,25 @@
             </div>
         </main>
 
+        <!-- OTP Validation Modal -->
+        <div id="otp-validation-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+            <div
+                style="background: #fff; padding: 24px; border-radius: var(--border-radius-lg); width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                <h3 style="margin-bottom: 16px;">Verify OTP</h3>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">Enter the 6-digit OTP provided by the Station
+                    Manager to authorize fuel dispensing.</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <input type="text" id="verify-otp-input" placeholder="Enter 6-digit OTP"
+                        style="padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border); font-size: 16px; text-align: center; letter-spacing: 2px;">
+                    <div style="display: flex; gap: 12px; margin-top: 12px;">
+                        <button id="verify-otp-btn" class="qb-button" style="flex: 1;">Verify & Complete</button>
+                        <button id="cancel-otp-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Settings View (New) -->
         <main class="main-content" id="settings-view" style="display: none;">
             <header class="top-header">
@@ -1295,6 +1381,133 @@
                                 style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border);">
                             <button id="save-settings-btn" class="qb-button">Save Changes</button>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fleet Loyalty & Accounts View -->
+        <main class="main-content" id="fleet-loyalty-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Loyalty & Accounts</h1>
+                    <span class="date-time">Manage Balances, Points, and Tiers</span>
+                </div>
+                <button id="add-loyalty-acc-btn" class="qb-button"><i class="fa-solid fa-plus"></i> New Account</button>
+            </header>
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Account ID</th>
+                                <th>Customer ID</th>
+                                <th>Balance ($)</th>
+                                <th>Points</th>
+                                <th>Tier Level</th>
+                                <th>Last Top Up</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-loyalty-body"></tbody>
+                    </table>
+                </div>
+                <div class="glass-panel" id="add-loyalty-acc-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border); overflow-y: auto;">
+                    <h3>New Loyalty Account</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Account ID</label>
+                        <input type="text" id="new-loyalty-id" placeholder="Auto-generated if blank">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Customer ID (FK)</label>
+                        <input type="text" id="new-loyalty-customer" placeholder="Customer ID">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Initial Balance ($)</label>
+                        <input type="number" id="new-loyalty-balance" placeholder="0.00" step="0.01">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Initial Points</label>
+                        <input type="number" id="new-loyalty-points" placeholder="0">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Tier Level</label>
+                        <select id="new-loyalty-tier"
+                            style="padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border); background: #fff;">
+                            <option value="Bronze">Bronze</option>
+                            <option value="Silver">Silver</option>
+                            <option value="Gold">Gold</option>
+                            <option value="Platinum">Platinum</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Last Top Up Date</label>
+                        <input type="date" id="new-loyalty-topup">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-loyalty-acc-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-loyalty-acc-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fleet Loyalty Transactions View -->
+        <main class="main-content" id="fleet-loyalty-trx-view" style="display: none;">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Loyalty Transactions</h1>
+                    <span class="date-time">View and Record Loyalty Events</span>
+                </div>
+                <button id="add-loyalty-trx-btn" class="qb-button"><i class="fa-solid fa-plus"></i> Manual
+                    Transaction</button>
+            </header>
+            <div style="display: flex; gap: 16px; flex-grow: 1; height: calc(100% - 80px);">
+                <div class="data-table-container" style="flex: 2; overflow-y: auto;">
+                    <table class="data-table" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Trx ID</th>
+                                <th>Account ID</th>
+                                <th>Type</th>
+                                <th>Amount ($)</th>
+                                <th>Points Diff</th>
+                                <th>Date/Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-loyalty-trx-body"></tbody>
+                    </table>
+                </div>
+                <div class="glass-panel" id="add-loyalty-trx-panel"
+                    style="flex: 1; padding: 24px; display: none; flex-direction: column; gap: 16px; background: #fff; border-radius: var(--border-radius-lg); border: 1px solid var(--panel-border); overflow-y: auto;">
+                    <h3>New Manual Transaction</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Account ID</label>
+                        <input type="text" id="new-trx-account" placeholder="Account ID">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Transaction Type</label>
+                        <select id="new-trx-type"
+                            style="padding: 10px; border-radius: 6px; border: 1px solid var(--panel-border); background: #fff;">
+                            <option value="TopUp">Top Up</option>
+                            <option value="Purchase">Purchase Deduction</option>
+                            <option value="PointsEarn">Earn Points</option>
+                            <option value="PointsRedeem">Redeem Points</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Balance Amount ($)</label>
+                        <input type="number" id="new-trx-amount" placeholder="0.00" step="0.01">
+                        <small style="color:var(--text-muted); font-size:12px;">Use positive values for TopUp, positive
+                            for Purchase (deducted automatically)</small>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label>Points Amount</label>
+                        <input type="number" id="new-trx-points" placeholder="0">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: auto;">
+                        <button id="save-loyalty-trx-btn" class="qb-button" style="flex: 1;">Save</button>
+                        <button id="cancel-loyalty-trx-btn" class="qb-button secondary" style="flex: 1;">Cancel</button>
                     </div>
                 </div>
             </div>
