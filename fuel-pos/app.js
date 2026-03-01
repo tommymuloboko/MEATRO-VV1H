@@ -1880,19 +1880,18 @@ if (addCustomerBtn) {
     addCustomerBtn.onclick = () => {
         addCustomerPanel.style.display = 'flex';
         // Clear all fields
-        document.getElementById('new-customer-siteid').value = '';
         document.getElementById('new-customer-id').value = '';
         document.getElementById('new-customer-fullname').value = '';
-        document.getElementById('new-customer-tradingname').value = '';
-        document.getElementById('new-customer-compregnum').value = '';
-        document.getElementById('new-customer-vat').value = '';
-        document.getElementById('new-customer-email').value = '';
         document.getElementById('new-customer-phone').value = '';
+        document.getElementById('new-customer-vat').value = '';
+        document.getElementById('new-customer-compregnum').value = '';
+        document.getElementById('new-customer-email').value = '';
+        document.getElementById('new-customer-type').value = 'Individual';
         document.getElementById('new-customer-creditlimit').value = '';
-        document.getElementById('new-customer-regdate').value = new Date().toISOString().split('T')[0];
         document.getElementById('new-customer-status').value = 'Active';
+        document.getElementById('new-customer-createdat').value = new Date().toISOString().split('T')[0];
         document.getElementById('new-customer-address').value = '';
-        document.getElementById('new-customer-siteid').focus();
+        document.getElementById('new-customer-id').focus();
     };
 }
 
@@ -1905,16 +1904,14 @@ if (cancelCustomerBtn) {
 if (saveCustomerBtn) {
     saveCustomerBtn.onclick = async () => {
         const payload = {
-            siteId: document.getElementById('new-customer-siteid').value.trim(),
             customerId: document.getElementById('new-customer-id').value.trim(),
             fullName: document.getElementById('new-customer-fullname').value.trim(),
-            tradingName: document.getElementById('new-customer-tradingname').value.trim(),
-            companyRegNum: document.getElementById('new-customer-compregnum').value.trim(),
-            vatNum: document.getElementById('new-customer-vat').value.trim(),
-            email: document.getElementById('new-customer-email').value.trim(),
             phone: document.getElementById('new-customer-phone').value.trim(),
+            vatNum: document.getElementById('new-customer-vat').value.trim(),
+            companyRegNum: document.getElementById('new-customer-compregnum').value.trim(),
+            email: document.getElementById('new-customer-email').value.trim(),
+            customerType: document.getElementById('new-customer-type').value,
             creditLimit: parseFloat(document.getElementById('new-customer-creditlimit').value) || 0,
-            regDate: document.getElementById('new-customer-regdate').value,
             status: document.getElementById('new-customer-status').value,
             address: document.getElementById('new-customer-address').value.trim()
         };
@@ -1969,7 +1966,7 @@ async function fetchVehicles() {
                 <td>${v.registrationNumber || v.plate}</td>
                 <td>${v.makeModel || 'N/A'}</td>
                 <td>${v.fuelTypePref || 'Any'}</td>
-                <td><span style="font-family: monospace;">${v.rfidTagId || 'None'}</span></td>
+                <td>-</td>
             `;
             tbody.appendChild(tr);
         });
@@ -1992,7 +1989,6 @@ if (addVehicleBtn) {
         document.getElementById('new-vehicle-plate').value = '';
         document.getElementById('new-vehicle-model').value = '';
         document.getElementById('new-vehicle-fueltype').value = 'Any';
-        document.getElementById('new-vehicle-rfid').value = '';
         document.getElementById('new-vehicle-id').focus();
     };
 }
@@ -2010,8 +2006,7 @@ if (saveVehicleBtn) {
             customerId: document.getElementById('new-vehicle-customer').value.trim(),
             registrationNumber: document.getElementById('new-vehicle-plate').value.trim(),
             makeModel: document.getElementById('new-vehicle-model').value.trim(),
-            fuelTypePref: document.getElementById('new-vehicle-fueltype').value,
-            rfidTagId: document.getElementById('new-vehicle-rfid').value.trim()
+            fuelTypePref: document.getElementById('new-vehicle-fueltype').value
         };
 
         if (!payload.registrationNumber || !payload.customerId) {
