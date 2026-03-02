@@ -308,9 +308,13 @@ body {
 }
 
 .pump-icon {
-    font-size: 44px;
+    font-size: 56px;
+    /* Increased from 44px */
     color: #000000;
-    /* Solid Black */
+    margin: 10px 0;
+    /* Add some spacing around the big icon */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    /* Make it pop slightly */
 }
 
 .pump-status-dot {

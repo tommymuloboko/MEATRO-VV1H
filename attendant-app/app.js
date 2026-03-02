@@ -1,4 +1,4 @@
-const API_BASE = 'http://192.168.1.133:3000/api'; // Assuming backend is accessible on local network
+const API_BASE = 'http://localhost:3000/api'; // Assuming backend is accessible on local network
 
 // State
 let currentUser = null;
@@ -125,12 +125,15 @@ function renderPumps() {
         // Force pump status styling for visual if needed. Using available as default state for POS flow.
         card.className = `pump-card available`;
         card.innerHTML = `
-            <div class="pump-header">
-                <i class="fa-solid fa-gas-pump pump-icon"></i>
-                <div class="pump-status-dot">Select Pump</div>
+            <div class="pump-header" style="justify-content: center; margin-bottom: 8px;">
+                <div class="pump-status-dot" style="position: absolute; top: 10px; right: 10px;">Select</div>
             </div>
-            <div style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-top: 8px;">Pump ${pump.id}</div>
+            <div style="text-align: center;">
+                <i class="fa-solid fa-gas-pump pump-icon"></i>
+            </div>
+            <div style="text-align: center; font-size: 18px; font-weight: 800; color: #000; margin-top: 8px;">Pump ${pump.id}</div>
         `;
+        card.style.position = 'relative'; // Ensure absolute dot positioning works
 
         card.addEventListener('click', () => {
             currentPumpId = pump.id;
