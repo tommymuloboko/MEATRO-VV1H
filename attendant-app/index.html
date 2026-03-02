@@ -5,12 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Basic PWA Settings -->
-    <meta name="theme-color" content="#1a1a2e">
+    <meta name="theme-color" content="#1565c0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>FuelPax - Attendant Terminal</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Styles -->
@@ -18,19 +20,25 @@
 </head>
 
 <body>
-    <!-- View: Login -->
+    <!-- View: Login (NFC Focused) -->
     <div id="view-login" class="view active">
         <div class="login-container">
             <div class="logo-area">
-                <i class="fa-solid fa-gas-pump logo-icon"></i>
-                <h1>FuelPax</h1>
-                <p>Attendant Terminal</p>
+                <i class="fa-solid fa-nfc-symbol logo-icon"
+                    style="font-size: 80px; color: var(--primary); animation: pulse 2s infinite;"></i>
+                <h1>Attendant Login</h1>
+                <p>Tap NFC Card / Tag to Begin</p>
             </div>
+
+            <div class="form-group" style="text-align: center; margin-bottom: 32px;">
+                <span style="color: var(--text-muted); font-size: 14px;">--- OR MANUAL ENTRY ---</span>
+            </div>
+
             <div class="form-group">
-                <label>RFID / Attendant ID</label>
+                <label>Attendant ID</label>
                 <div class="input-with-icon">
                     <i class="fa-solid fa-id-badge"></i>
-                    <input type="text" id="login-id" placeholder="Scan or Enter ID">
+                    <input type="text" id="login-id" placeholder="Enter ID">
                 </div>
             </div>
             <div class="form-group">
@@ -71,10 +79,6 @@
                 <i class="fa-solid fa-gas-pump"></i>
                 <span>Pumps</span>
             </button>
-            <button class="nav-btn" data-target="view-scanner">
-                <i class="fa-solid fa-qrcode"></i>
-                <span>Scan</span>
-            </button>
             <button class="nav-btn" data-target="view-history">
                 <i class="fa-solid fa-receipt"></i>
                 <span>History</span>
@@ -82,67 +86,105 @@
         </nav>
     </div>
 
-    <!-- View: Active Pump Control -->
-    <div id="view-pump-control" class="view">
+    <!-- View: Payment Method Selection -->
+    <div id="view-payment-method" class="view">
         <header class="app-header">
             <button id="btn-back-to-dash" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
-            <span>Pump Controller</span>
+            <span id="pay-flow-pump-title">Pump #--</span>
             <div style="width: 24px;"></div> <!-- Spacer -->
         </header>
 
         <div class="page-content center-content">
-            <div class="pump-status-card">
-                <div class="ctrl-header">
-                    <h1 id="ctrl-pump-id">Pump #--</h1>
-                    <div class="status-badge" id="ctrl-pump-status">Unknown</div>
-                </div>
+            <h2 class="section-title" style="text-align: center; margin-bottom: 24px;">Payment Method</h2>
 
-                <div class="meter-display">
-                    <div class="meter-label">Volume Dispensed</div>
-                    <div class="meter-value" id="ctrl-pump-volume">0.00 <small
-                            style="font-size:20px; color:var(--text-muted);">L</small></div>
-                </div>
-
-                <div class="meter-display primary">
-                    <div class="meter-label">Amount Payable</div>
-                    <div class="meter-value" id="ctrl-pump-amount">$0.00</div>
-                </div>
-
-                <div class="fuel-type-text">
-                    <span>Selected Fuel</span>
-                    <span id="ctrl-pump-fuel" style="font-weight:600; color:var(--text-main);">--</span>
-                </div>
-            </div>
-
-            <div class="action-grid">
-                <button id="btn-auth-pump" class="btn btn-secondary btn-block" disabled>
-                    Authorize Pump
+            <div class="action-grid payment-methods-grid">
+                <button class="btn btn-outline btn-block select-payment-btn" data-method="Card">
+                    <i class="fa-regular fa-credit-card" style="font-size:24px; color: var(--primary);"></i>
+                    Card POS
                 </button>
-                <button id="btn-stop-pump" class="btn btn-danger-outline btn-block" disabled>
-                    Stop Dispensing
+                <button class="btn btn-outline btn-block select-payment-btn" data-method="Mobile Money">
+                    <i class="fa-solid fa-mobile-screen-button" style="font-size:24px; color: var(--success);"></i>
+                    Mobile Money
                 </button>
-                <button id="btn-pay-cash" class="btn btn-primary btn-block" disabled>
-                    Receive Cash
+                <button class="btn btn-outline btn-block select-payment-btn" data-method="OTP">
+                    <i class="fa-solid fa-key" style="font-size:24px; color: var(--warning);"></i>
+                    Fleet OTP
                 </button>
-                <button id="btn-pay-qr" class="btn btn-outline btn-block" disabled>
-                    <i class="fa-solid fa-qrcode"></i> Scan Fleet QR
+                <button class="btn btn-outline btn-block select-payment-btn" data-method="QR Code">
+                    <i class="fa-solid fa-qrcode" style="font-size:24px; color: #000;"></i>
+                    Fleet QR Code
+                </button>
+                <button class="btn btn-outline btn-block select-payment-btn" data-method="Cash">
+                    <i class="fa-solid fa-money-bill-wave" style="font-size:24px; color: var(--success);"></i>
+                    Cash
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- View: Scanner (QR) -->
+    <!-- View: Amount/Volume Entry -->
+    <div id="view-amount-entry" class="view">
+        <header class="app-header">
+            <button id="btn-back-to-payment" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <span>Enter Amount</span>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+
+        <div class="page-content center-content">
+            <div class="pump-status-card">
+                <p style="color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Method: <span
+                        id="lbl-selected-method" style="color: var(--primary);">--</span></p>
+                <h1 id="lbl-entry-pump" style="margin-top: 8px;">Pump #--</h1>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label>Input Type</label>
+                <div style="display: flex; gap: 12px;">
+                    <button id="toggle-amount" class="btn btn-primary" style="flex: 1; padding: 10px;">Amount
+                        ($)</button>
+                    <button id="toggle-volume" class="btn btn-outline" style="flex: 1; padding: 10px;">Volume
+                        (L)</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 24px;">
+                <label id="lbl-entry-input">Enter Amount</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-calculator"></i>
+                    <input type="number" id="input-fuel-value" placeholder="0.00"
+                        style="font-size: 24px; font-weight: 700;">
+                </div>
+            </div>
+
+            <!-- Print Receipt Checkbox -->
+            <div
+                style="margin: 24px 0; background: var(--bg-card); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" id="chk-print-receipt" checked
+                    style="width: 24px; height: 24px; accent-color: var(--primary);">
+                <label for="chk-print-receipt"
+                    style="font-size: 16px; font-weight: 600; color: var(--text-main); margin: 0;">Add Print Option for
+                    Receipt</label>
+            </div>
+
+            <button id="btn-process-order" class="btn btn-success btn-block" style="margin-top: auto;">
+                PROCESS ORDER
+            </button>
+        </div>
+    </div>
+
+    <!-- View: Scanner (QR) (Called if QR payment chosen) -->
     <div id="view-scanner" class="view">
         <header class="app-header">
-            <span>Fleet / Loyalty Scanner</span>
+            <button id="btn-back-to-payment-from-qr" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <span>Scan QR Code</span>
+            <div style="width: 24px;"></div>
         </header>
 
         <div class="page-content scanner-content">
             <div id="qr-reader"
                 style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000;">
             </div>
-            <p class="scan-instructions">Align QR code within the frame to authorize payment or link loyalty account.
-            </p>
+            <p class="scan-instructions">Align customer's QR code within the frame to authorize payment.</p>
 
             <div id="scan-result-card" class="result-card" style="display: none;">
                 <div class="result-header">
@@ -153,25 +195,52 @@
                     <p><span>Name</span> <strong id="scanned-customer-name">--</strong></p>
                     <p><span>Available Credit</span> <strong id="scanned-customer-balance">$0.00</strong></p>
                 </div>
-                <button id="btn-apply-scanned" class="btn btn-primary btn-block mt-3">Bill Current Pump</button>
+                <button id="btn-apply-scanned" class="btn btn-primary btn-block mt-3">Proceed to Amount</button>
             </div>
         </div>
+    </div>
 
-        <!-- Bottom Tab Navigation -->
-        <nav class="bottom-nav">
-            <button class="nav-btn" data-target="view-dashboard">
-                <i class="fa-solid fa-gas-pump"></i>
-                <span>Pumps</span>
-            </button>
-            <button class="nav-btn active" data-target="view-scanner">
-                <i class="fa-solid fa-qrcode"></i>
-                <span>Scan</span>
-            </button>
-            <button class="nav-btn" data-target="view-history">
-                <i class="fa-solid fa-receipt"></i>
-                <span>History</span>
-            </button>
-        </nav>
+    <!-- View: Success & Receipt -->
+    <div id="view-receipt" class="view" style="background-color: var(--primary);">
+        <div class="page-content center-content"
+            style="justify-content: center; align-items: center; color: white; text-align: center;">
+            <i class="fa-solid fa-circle-check" style="font-size: 80px; margin-bottom: 24px; color: #a5d6a7;"></i>
+            <h1 style="font-size: 28px; margin-bottom: 12px;">Processed Successfully</h1>
+            <p style="font-size: 16px; opacity: 0.9; margin-bottom: 40px;">Order #<span id="rcpt-order-id">--</span> has
+                been completed.</p>
+
+            <!-- Receipt Display -->
+            <div class="receipt-paper"
+                style="background: white; color: black; padding: 24px; border-radius: 8px; width: 100%; max-width: 320px; text-align: left; margin-bottom: 32px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                <div
+                    style="text-align: center; border-bottom: 2px dashed #ccc; padding-bottom: 12px; margin-bottom: 12px;">
+                    <h2 style="margin:0; font-size: 18px;">FUEL STATION</h2>
+                    <p style="margin:4px 0 0 0; font-size: 12px; color: #666;">Tax ID: 123456789</p>
+                </div>
+                <p style="margin: 4px 0; font-size: 14px; display:flex; justify-content:space-between;">
+                    <span>Pump:</span> <strong id="rcpt-pump">--</strong></p>
+                <p style="margin: 4px 0; font-size: 14px; display:flex; justify-content:space-between;">
+                    <span>Method:</span> <strong id="rcpt-method">--</strong></p>
+                <div style="border-bottom: 1px solid #eee; margin: 12px 0;"></div>
+                <p style="margin: 4px 0; font-size: 14px; display:flex; justify-content:space-between;">
+                    <span>Volume:</span> <strong id="rcpt-volume">-- L</strong></p>
+                <p
+                    style="margin: 8px 0; font-size: 18px; display:flex; justify-content:space-between; font-weight: bold;">
+                    <span>TOTAL:</span> <span id="rcpt-total">$0.00</span></p>
+            </div>
+
+            <div id="receipt-actions"
+                style="width: 100%; max-width: 320px; display: flex; gap: 16px; flex-direction: column;">
+                <button id="btn-print-receipt" class="btn btn-outline btn-block"
+                    style="background: white; color: var(--primary);">
+                    <i class="fa-solid fa-print"></i> Print Receipt
+                </button>
+                <button id="btn-no-print" class="btn btn-block"
+                    style="background: transparent; border: 1px solid white; color: white;">
+                    No Print (Done)
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- View: History / Receipts -->
@@ -199,10 +268,6 @@
             <button class="nav-btn" data-target="view-dashboard">
                 <i class="fa-solid fa-gas-pump"></i>
                 <span>Pumps</span>
-            </button>
-            <button class="nav-btn" data-target="view-scanner">
-                <i class="fa-solid fa-qrcode"></i>
-                <span>Scan</span>
             </button>
             <button class="nav-btn active" data-target="view-history">
                 <i class="fa-solid fa-receipt"></i>
