@@ -35,9 +35,9 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // --- In-Memory Database ---
 let users = [
-    { id: 1, name: 'John Doe', role: 'Manager', rfid: null },
-    { id: 2, name: 'Jane Smith', role: 'Attendant', rfid: '000111222' },
-    { id: 3, name: 'Mike Johnson', role: 'Attendant', rfid: 'AAABBBCCC' }
+    { id: 1, name: 'John Doe', role: 'Manager', rfid: null, pin: '1234' },
+    { id: 2, name: 'Jane Smith', role: 'Attendant', rfid: '000111222', pin: '5678' },
+    { id: 3, name: 'Mike Johnson', role: 'Attendant', rfid: 'AAABBBCCC', pin: '0000' }
 ];
 
 let posts = [
@@ -246,11 +246,15 @@ let vehicleFlowData = {
  *         rfid:
  *           type: string
  *           description: RFID number
+ *         pin:
+ *           type: string
+ *           description: Passcode/PIN for secure login authentication
  *       example:
  *         id: 1
  *         name: John Doe
  *         role: Attendant
  *         rfid: "12345"
+ *         pin: "0000"
  *     Post:
  *       type: object
  *       required:
@@ -341,7 +345,57 @@ let vehicleFlowData = {
  *                 $ref: '#/components/schemas/User'
  */
 app.get('/api/users', (req, res) => {
-    res.status(200).json(users);
+    // Hide PIN fields from generic GET request for security, while serving all users
+    const sanitizedUsers = users.map(u => ({ id: u.id, name: u.name, role: u.role, rfid: u.rfid }));
+    res.status(200).json(sanitizedUsers);
+});
+
+/**
+ * @swagger
+ * /api/login:
+ *   post:
+ *     summary: Authenticate a user via RFID or Attendant ID and PIN.
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - id_or_rfid
+ *               - pin
+ *             properties:
+ *               id_or_rfid:
+ *                 type: string
+ *                 description: Real ID number or RFID tag
+ *               pin:
+ *                 type: string
+ *                 description: Attendant secure PIN
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/User'
+ *       401:
+ *         description: Unauthorized. Invalid ID or PIN.
+ */
+app.post('/api/login', (req, res) => {
+    const { id_or_rfid, pin } = req.body;
+    const user = users.find(u =>
+        (u.id.toString() === id_or_rfid || u.rfid === id_or_rfid) &&
+        u.pin === pin
+    );
+
+    if (user) {
+        // Remove PIN payload before returning to frontend
+        const safeUser = { id: user.id, name: user.name, role: user.role, rfid: user.rfid };
+        res.status(200).json(safeUser);
+    } else {
+        res.status(401).json({ message: 'Invalid ID or PIN provided.' });
+    }
 });
 
 /**

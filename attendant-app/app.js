@@ -54,34 +54,40 @@ document.getElementById('btn-back-to-dash').addEventListener('click', () => {
 // Authentication
 document.getElementById('btn-login').addEventListener('click', async () => {
     const rfid = document.getElementById('login-id').value.trim();
-    // PIN simulation (bypass for now if needed, or implement real auth)
+    const pin = document.getElementById('login-pin').value.trim();
+    const btn = document.getElementById('btn-login');
 
-    if (!rfid) {
-        alert("Please enter your Attendant ID or RFID.");
+    if (!rfid || !pin) {
+        alert("Please enter both your Attendant ID (or RFID) and PIN.");
         return;
     }
 
     try {
-        const res = await fetch(`${API_BASE}/users`);
-        const users = await res.json();
-        const attendant = users.find(u => u.rfid === rfid || u.id.toString() === rfid);
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...`;
+        btn.disabled = true;
 
-        if (attendant && attendant.role === 'Attendant') {
+        const res = await fetch(`${API_BASE}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id_or_rfid: rfid, pin: pin })
+        });
+
+        if (res.ok) {
+            const attendant = await res.json();
             currentUser = attendant;
             document.getElementById('current-user-name').textContent = attendant.name;
             switchView('dashboard');
             startPollingPumps();
         } else {
-            alert("Authentication failed. Invalid ID or not an Attendant.");
+            const error = await res.json();
+            alert(error.message || "Authentication failed.");
         }
     } catch (e) {
         console.error("Auth Error", e);
-        // Fallback for demo purposes if backend isn't reachable
-        alert("Network error connecting to API. Falling back to Demo Mode.");
-        currentUser = { name: "Demo Attendant", id: 999 };
-        document.getElementById('current-user-name').textContent = "Demo Attendant";
-        switchView('dashboard');
-        startPollingPumps();
+        alert("Network error connecting to API. Please ensure the server is running.");
+    } finally {
+        btn.innerHTML = `Authenticate <i class="fa-solid fa-arrow-right"></i>`;
+        btn.disabled = false;
     }
 });
 
