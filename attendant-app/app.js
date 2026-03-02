@@ -138,10 +138,15 @@ function renderPumps() {
         const card = document.createElement('div');
         card.className = `pump-card ${pump.status}`;
         card.innerHTML = `
-            <div class="pump-circle">${pump.id}</div>
-            <div class="pump-status" style="font-size: 12px; text-transform: uppercase; color: var(--text-muted);">${pump.status}</div>
-            <div class="pump-amt">$${pump.amount.toFixed(2)}</div>
-            <div class="pump-vol">${pump.volume.toFixed(2)} L</div>
+            <div class="pump-header">
+                <i class="fa-solid fa-gas-pump pump-icon"></i>
+                <div class="pump-status-dot">${pump.status}</div>
+            </div>
+            <div class="pump-body">
+                <div class="pump-amt">$${pump.amount.toFixed(2)}</div>
+                <div class="pump-vol">${pump.volume.toFixed(2)} L</div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 4px;">Pump #${pump.id}</div>
         `;
 
         card.addEventListener('click', () => {
